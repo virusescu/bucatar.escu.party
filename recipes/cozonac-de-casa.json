@@ -1,0 +1,185 @@
+{
+  "slug": "cozonac-de-casa",
+  "title": "Cozonac de Casă",
+  "subtitle": "Cozonac pufos, cu miez în fâșii — calibrat pentru robot planetar, cu umplutură generoasă de nucă, cacao, rom și opțional rahat.",
+  "category": "Desserts",
+  "author": "Adrian",
+  "rating": 4.5,
+  "tags": ["cozonac", "traditional", "baking", "robot planetar", "nuca", "cacao", "rom"],
+  "prepMinutes": 210,
+  "cookMinutes": 50,
+  "servings": 2,
+  "servingsUnit": "cozonaci mari",
+  "image": "images/cozonac-de-casa.webp",
+  "addedAt": "2026-12-06",
+  "source": null,
+  "ingredientGroups": [
+    {
+      "title": "Pentru aluat",
+      "items": [
+        { "amount": 1000, "unit": "g", "name": "făină", "note": "2 linguri pentru maia, restul în aluat" },
+        { "amount": 450, "unit": "ml", "name": "lapte", "note": "100 ml la maia + 350 ml lapte aromat, plus 1–2 linguri de rezervă" },
+        { "amount": 40, "unit": "g", "name": "drojdie proaspătă" },
+        { "amount": 250, "unit": "g", "name": "zahăr", "note": "1 lingură la maia, restul în lapte" },
+        { "amount": 6, "unit": "", "name": "gălbenușuri", "note": "albușurile se păstrează pentru umplutură" },
+        { "amount": 10, "unit": "g", "name": "sare", "note": "se presară din timp peste gălbenușuri" },
+        { "amount": 150, "unit": "g", "name": "unt moale", "note": "la temperatura camerei" },
+        { "amount": 50, "unit": "ml", "name": "ulei", "note": "plus puțin pentru uns bolul și blatul" },
+        { "amount": 1, "unit": "fiolă", "name": "esență de vanilie", "note": "sau extract, după gust" },
+        { "amount": 1, "unit": "fiolă", "name": "esență de rom" },
+        { "amount": null, "unit": "", "name": "Coajă rasă de lămâie și portocală", "note": "după gust" }
+      ]
+    },
+    {
+      "title": "Pentru umplutură",
+      "items": [
+        { "amount": 6, "unit": "", "name": "albușuri", "note": "de la ouăle din aluat, cu un praf de sare" },
+        { "amount": 400, "unit": "g", "name": "nucă", "note": "mărunțită" },
+        { "amount": 150, "unit": "g", "name": "zahăr" },
+        { "amount": 40, "unit": "g", "name": "cacao" },
+        { "amount": 1, "unit": "fiolă", "name": "esență de rom" },
+        { "amount": null, "unit": "", "name": "Rahat", "note": "tăiat cubulețe", "optional": true }
+      ]
+    },
+    {
+      "title": "Pentru uns deasupra",
+      "items": [
+        { "amount": 1, "unit": "", "name": "gălbenuș" },
+        { "amount": 2, "unit": "linguri", "name": "lapte" },
+        { "amount": null, "unit": "", "name": "Zahăr tos", "note": "pentru presărat deasupra", "optional": true }
+      ]
+    }
+  ],
+  "stepGroups": [
+    {
+      "title": "1. Maiaua (15 minute)",
+      "steps": [
+        {
+          "text": "Folosește un bol de ceramică, sticlă sau plastic de minim 400–500 ml (clătit cu apă caldă și șters, ca să nu răcească laptele). Încălzește 100 ml lapte la 35–38°C (abia călduț la deget — dacă frige, omoară drojdia)."
+        },
+        {
+          "text": "Sfărâmă 40 g drojdie în bol, adaugă 1 lingură de zahăr (din cele 250 g) și freacă cu dosul lingurii 20–30 secunde până se lichefiază complet."
+        },
+        {
+          "text": "Toarnă laptele călduț și amestecă, apoi adaugă 2 linguri de făină (din 1 kg) și omogenizează până obții o consistență de smântână subțire. Acoperă bolul și lasă-l la cald 15 minute, până face un strat gros de spumă și își dublează/triplează volumul.",
+          "tip": "Temperatura laptelui (35–38°C) este esențială: dacă pare fierbinte la deget, lasă-l să se răcorească înainte să îl torni peste drojdie."
+        }
+      ]
+    },
+    {
+      "title": "2. Laptele aromat și ouăle (cât stă maiaua)",
+      "steps": [
+        {
+          "text": "Încălzește pe foc mic restul de 350 ml lapte cu restul de zahăr doar până se dizolvă complet zahărul. Oprește focul și lasă-l să ajungă la 35–38°C, apoi adaugă vanilia, romul și coaja rasă de lămâie și portocală."
+        },
+        {
+          "text": "Separă cele 6 ouă (fiecare pe rând într-un castronel, ca să nu contaminezi albușurile). Pune albușurile într-un bol curat și uscat, fără nicio urmă de gălbenuș sau grăsime, și dă-le deoparte."
+        },
+        {
+          "text": "Presară 10 g sare peste gălbenușuri și amestecă-le scurt cu o furculiță.",
+          "tip": "Sarea pusă din timp peste gălbenușuri intensifică culoarea galbenă a miezului de cozonac."
+        }
+      ]
+    },
+    {
+      "title": "3. Frământarea la robot (25–30 minute)",
+      "steps": [
+        {
+          "text": "Montează cârligul metalic de aluat. Pune în bolul robotului făina rămasă, maiaua, gălbenușurile cu sare și laptele călduț (verifică să nu frigă). Pornește pe viteza 1 timp de 2 minute (să nu zboare făina), apoi treci pe viteza 2 (maxim 3) timp de 8–10 minute. Dacă rămâne făină lipită pe fund/pereți, oprește 5 secunde, desprinde-o cu o spatulă spre centru și continuă; dacă e prea uscat, adaugă 1–2 linguri din laptele de rezervă."
+        },
+        {
+          "text": "Încorporarea grăsimilor: pe viteza 2, adaugă cele 150 g unt moale în 4–5 tranșe (nu adaugi tranșa următoare până nu dispare complet cea dinainte). Apoi toarnă cei 50 ml ulei în 2–3 tranșe, lăsându-l să se absoarbă."
+        },
+        {
+          "text": "Mai lasă robotul 10–15 minute pe viteza 2, până aluatul se adună într-o bilă netedă, lucioasă și curăță pereții bolului.",
+          "tip": "Testul ferestrei: cu degetele unse cu ulei, rupe o bucățică cât o nucă și întinde-o ușor. Dacă devine translucidă fără să se rupă, e gata. Dacă se rupe, mai frământă 3–5 minute."
+        }
+      ]
+    },
+    {
+      "title": "4. Prima dospire (1,5 – 2 ore)",
+      "steps": [
+        {
+          "text": "Unge un bol mare cu puțin ulei, pune aluatul în el și acoperă-l etanș cu folie alimentară. Lasă-l la cald (ferit de curenți, dar nu lipit de flacără/calorifer încins) 1,5 – 2 ore, până își dublează volumul și are cupola bombată."
+        }
+      ]
+    },
+    {
+      "title": "5. Umplutura (abia când aluatul e dospit)",
+      "steps": [
+        {
+          "text": "Mărunțește cele 400 g de nucă înainte să bați albușurile (altfel spuma se lasă cât așteaptă). Spală și șterge impecabil bolul robotului (zero urme de ulei) și montează telul de sârme."
+        },
+        {
+          "text": "Bate cele 6 albușuri cu un praf de sare la viteză mare până fac spumă tare. Adaugă treptat 150 g zahăr și mai bate ~2 minute până obții o bezea lucioasă."
+        },
+        {
+          "text": "Oprește robotul. Adaugă nuca, 40 g cacao și 1 fiolă rom și amestecă ușor cu o spatulă/lingură (nu cu mixerul).",
+          "tip": "Amestecarea cu spatula păstrează aerul din bezea și previne separarea umpluturii la copt."
+        }
+      ]
+    },
+    {
+      "title": "6. Modelarea și împletirea (15–20 minute)",
+      "steps": [
+        {
+          "text": "Unge blatul de lucru cu puțin ulei (nu folosi făină). Răstoarnă aluatul, apasă-l ușor să iasă aerul și împarte-l în 4 bucăți egale (cântărește-le pentru uniformitate)."
+        },
+        {
+          "text": "Întinde fiecare bucată într-un dreptunghi subțire (~30 × 25 cm — cu cât e mai subțire și mai lat, cu atât iese spirala mai bine distribuită). Întinde un sfert din umplutură pe fiecare foaie: lasă 2 cm liberi doar pe latura lungă unde închizi ruloul, dar mergi aproape de margine (~0,5 cm) pe capetele scurte, ca să nu rămână capetele goale. Adaugă cubulețele de rahat dacă folosești."
+        },
+        {
+          "text": "Rulează strâns pe latura lungă. Răsucește câte 2 rulouri între ele (în X), îndoaie ușor capetele dedesubt și așază fiecare cozonac într-o tavă tapetată cu hârtie de copt (lasă marginile hârtiei mai înalte pe laterale, ca niște mânere).",
+          "tip": "Nu folosi făină pe blat — uleiul împiedică uscarea aluatului și ajută straturile să se lege frumos."
+        }
+      ]
+    },
+    {
+      "title": "7. A doua dospire și preîncălzirea (45–60 minute)",
+      "steps": [
+        {
+          "text": "Acoperă tăvile lejer cu un prosop curat și lasă-le la cald 45–60 minute, până aluatul ajunge la nivelul marginii de sus a tăvii."
+        },
+        {
+          "text": "Cu 20 de minute înainte să îi bagi, pornește cuptorul la 175°C static (căldură sus-jos) sau 160°C cu ventilație. Chiar înainte de coacere, unge cozonacii ușor deasupra cu 1 gălbenuș + 2 linguri lapte (fără să apeși, ca să nu îi dezumfli) și opțional presară zahăr tos."
+        }
+      ]
+    },
+    {
+      "title": "8. Coacerea (45–55 minute · 175°C)",
+      "steps": [
+        {
+          "text": "Așază tăvile pe a doua treaptă de jos, cu spațiu între ele. Primele 25 de minute nu deschide ușa cuptorului.",
+          "tip": "Primele 25 de minute sunt decisive pentru creșterea în cuptor — deschiderea ușii poate face cozonacii să se lase."
+        },
+        {
+          "text": "La minutul 25–30, când au prins culoarea aurie-maronie dorită, așază rapid o foaie de folie de aluminiu lejer deasupra lor, ca să nu se ardă."
+        },
+        {
+          "text": "La minutul 45, testează cu un băț de frigărui înfipt până în centru (în 2 locuri la cel cu rahat, ca să nu te păcălească rahatul topit). Când iese curat, fără aluat umed, sunt gata."
+        }
+      ]
+    },
+    {
+      "title": "9. Răcirea și păstrarea (minim 1–2 ore)",
+      "steps": [
+        {
+          "text": "Scoate tăvile imediat din cuptor și dă jos folia de aluminiu. Lasă-i 5 minute în tăvi să se stabilizeze, apoi trage-i afară de marginile hârtiei de copt, desprinde hârtia și așază-i culcați pe o parte pe un grătar sau prosop curat."
+        },
+        {
+          "text": "După 10–15 minute, întoarce-i pe partea cealaltă (previne lăsarea sub propria greutate) și acoperă-i lejer cu un singur prosop subțire de bumbac (înmoaie coaja).",
+          "tip": "Culcarea pe o parte și întoarcerea lor la 10–15 minute păstrează forma înaltă și aerată a cozonacului."
+        },
+        {
+          "text": "Nu îi tăia minim 1 oră (ideal 1,5–2 ore), altfel miezul se clisează. Taie doar cu cuțit cu zimți. Când sunt complet reci (după 3–4 ore), pune-i în pungi închise etanș sau folie alimentară ca să rămână moi mai multe zile."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Versiunea cu rahat a ieșit cam dulce — poate trebuia pus mai puțin rahat.",
+    "Toate ingredientele (făina, ouăle, untul) trebuie să fie la temperatura camerei înainte de a începe.",
+    "Coacere: 175°C static (căldură sus-jos) sau 160°C cu ventilație, 45–55 minute.",
+    "Răbdarea la răcire e ultimul ingredient secret: lasă-i să se odihnească minim 1–2 ore înainte de prima felie, tăiată cu un cuțit cu zimți."
+  ]
+}

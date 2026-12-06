@@ -3,14 +3,32 @@
   "updatedAt": "2026-12-06",
   "recipes": [
     {
+      "slug": "cozonac-de-casa",
+      "title": "Cozonac de Casă",
+      "subtitle": "Cozonac pufos, cu miez în fâșii — calibrat pentru robot planetar, cu umplutură generoasă de nucă, cacao, rom și opțional rahat.",
+      "category": "Desserts",
+      "author": "Adrian",
+      "rating": 4.5,
+      "tags": ["cozonac", "traditional", "baking", "robot planetar", "nuca", "cacao", "rom"],
+      "prepMinutes": 210,
+      "cookMinutes": 50,
+      "servings": 2,
+      "servingsUnit": "cozonaci mari",
+      "image": "images/cozonac-de-casa.webp",
+      "addedAt": "2026-12-06"
+    },
+    {
       "slug": "sample-garlic-butter-pasta",
       "title": "Garlic Butter Parmesan Pasta",
       "subtitle": "20-minute weeknight comfort pasta with toasted garlic, lemon zest, and fresh parsley.",
       "category": "Mains",
+      "author": null,
+      "rating": null,
       "tags": ["pasta", "quick", "vegetarian", "sample"],
       "prepMinutes": 5,
       "cookMinutes": 15,
       "servings": 2,
+      "servingsUnit": "servings",
       "image": null,
       "addedAt": "2026-12-06"
     }

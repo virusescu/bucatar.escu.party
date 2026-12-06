@@ -37,7 +37,7 @@ This repository is a zero-build static recipe website deployed directly to Cloud
 
 1. Read `recipes/<slug>.json` (and `recipes/index.json` if you don't know the slug).
 2. Apply the requested edits (quantities, steps, tips, photo, category, etc.).
-3. If any summary field changed (`title`, `subtitle`, `category`, `tags`, `prepMinutes`, `cookMinutes`, `servings`, `image`), update the matching entry in `recipes/index.json` and bump `"updatedAt"`.
+3. If any summary field changed (`title`, `subtitle`, `category`, `author`, `rating`, `tags`, `prepMinutes`, `cookMinutes`, `servings`, `servingsUnit`, `image`), update the matching entry in `recipes/index.json` and bump `"updatedAt"`.
 4. Validate modified JSON files.
 5. Show a concise summary of changes and **wait for user approval** before committing and pushing.
 
@@ -59,6 +59,8 @@ This repository is a zero-build static recipe website deployed directly to Cloud
   "title": "Recipe Title",
   "subtitle": "Short one-line description shown on the card and hero.",
   "category": "Mains",
+  "author": "Name of original cook / friend (or null)",
+  "rating": 5,
   "tags": ["quick", "pasta"],
   "prepMinutes": 10,
   "cookMinutes": 20,
@@ -102,10 +104,13 @@ This repository is a zero-build static recipe website deployed directly to Cloud
   "title": "Recipe Title",
   "subtitle": "Short one-line description shown on the card and hero.",
   "category": "Mains",
+  "author": "Name of original cook / friend (or null)",
+  "rating": 5,
   "tags": ["quick", "pasta"],
   "prepMinutes": 10,
   "cookMinutes": 20,
   "servings": 4,
+  "servingsUnit": "servings",
   "image": "images/example-slug.webp",
   "addedAt": "2026-12-06"
 }

@@ -25,8 +25,28 @@ const ICONS = {
   sun: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`,
   reset: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>`,
   check: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+  star: `<svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.75 4.63 1.12 6.53L12 17.46 6.14 20.55l1.12-6.53-4.75-4.63 6.56-.95L12 2.5z"/></svg>`,
+  starHalf: `<svg class="icon star-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="halfStarGrad"><stop offset="50%" stop-color="currentColor"/><stop offset="50%" stop-color="transparent"/></linearGradient></defs><path d="M12 2.5l2.93 5.94 6.56.95-4.75 4.63 1.12 6.53L12 17.46 6.14 20.55l1.12-6.53-4.75-4.63 6.56-.95L12 2.5z" fill="url(#halfStarGrad)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+  starOutline: `<svg class="icon star-icon is-empty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.75 4.63 1.12 6.53L12 17.46 6.14 20.55l1.12-6.53-4.75-4.63 6.56-.95L12 2.5z"/></svg>`,
   pot: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 28h36v16a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10V28Z"/><path d="M8 28h48"/><path d="M24 20c0-4 2.5-5 2.5-9M32 18c0-4 2.5-5 2.5-9M40 20c0-4 2.5-5 2.5-9"/></svg>`,
 };
+
+function renderRatingStars(rating) {
+  if (typeof rating !== 'number' || !Number.isFinite(rating) || rating <= 0) return '';
+  const clamped = Math.max(0.5, Math.min(5, Math.round(rating * 2) / 2));
+  let stars = '';
+  for (let i = 1; i <= 5; i += 1) {
+    if (clamped >= i) {
+      stars += ICONS.star;
+    } else if (clamped >= i - 0.5) {
+      stars += ICONS.starHalf;
+    } else {
+      stars += ICONS.starOutline;
+    }
+  }
+  const label = Number.isInteger(rating) ? `${rating}/5` : `${rating.toFixed(1)}/5`;
+  return `<span class="rating-stars" aria-label="Rated ${escapeHtml(label)} out of 5" title="Rated ${escapeHtml(label)}">${stars}<span class="rating-value">${escapeHtml(Number.isInteger(rating) ? String(rating) : rating.toFixed(1))}</span></span>`;
+}
 
 /* ==========================================================================
    Persistence (localStorage per recipe)
@@ -178,6 +198,7 @@ function filterRecipes(recipes) {
       r.title,
       r.subtitle,
       r.category,
+      r.author,
       ...(Array.isArray(r.tags) ? r.tags : []),
     ]
       .filter(Boolean)
@@ -192,19 +213,25 @@ function renderRecipeCard(r) {
   const mediaHtml = r.image
     ? `<img src="${escapeHtml(r.image)}" alt="${escapeHtml(r.title)}" loading="lazy" />`
     : `<div class="card-placeholder" aria-hidden="true">${ICONS.pot}</div>`;
+  const ratingBadge =
+    typeof r.rating === 'number' && r.rating > 0
+      ? `<span class="card-rating" aria-label="Rated ${escapeHtml(r.rating)} out of 5">${ICONS.star} ${escapeHtml(Number.isInteger(r.rating) ? String(r.rating) : r.rating.toFixed(1))}</span>`
+      : '';
 
   return `
     <a class="recipe-card" href="#/recipe/${encodeURIComponent(r.slug)}">
       <div class="card-media">
         ${mediaHtml}
         <span class="card-category">${escapeHtml(r.category || 'Recipe')}</span>
+        ${ratingBadge}
       </div>
       <div class="card-body">
         <h2 class="card-title">${escapeHtml(r.title)}</h2>
+        ${r.author ? `<p class="card-author">by ${escapeHtml(r.author)}</p>` : ''}
         ${r.subtitle ? `<p class="card-subtitle">${escapeHtml(r.subtitle)}</p>` : ''}
         <div class="card-meta">
           <span class="meta-item">${ICONS.clock} ${escapeHtml(formatDuration(totalMinutes))}</span>
-          ${r.servings ? `<span class="meta-item">${ICONS.users} ${escapeHtml(r.servings)} servings</span>` : ''}
+          ${r.servings ? `<span class="meta-item">${ICONS.users} ${escapeHtml(r.servings)} ${escapeHtml(r.servingsUnit || 'servings')}</span>` : ''}
         </div>
       </div>
     </a>
@@ -553,6 +580,14 @@ async function renderRecipe(slug) {
         <div>
           <span class="recipe-badge">${escapeHtml(recipe.category || 'Recipe')}</span>
           <h1 class="recipe-title">${escapeHtml(recipe.title)}</h1>
+          ${
+            recipe.author || (typeof recipe.rating === 'number' && recipe.rating > 0)
+              ? `<div class="recipe-byline">
+                  ${recipe.author ? `<span class="byline-author">Shared by <strong>${escapeHtml(recipe.author)}</strong></span>` : ''}
+                  ${renderRatingStars(recipe.rating)}
+                </div>`
+              : ''
+          }
           ${recipe.subtitle ? `<p class="recipe-subtitle">${escapeHtml(recipe.subtitle)}</p>` : ''}
           <div class="recipe-stats">
             <div class="stat-chip">
