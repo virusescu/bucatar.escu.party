@@ -867,9 +867,16 @@ a {
 
 .nutrition-table th,
 .nutrition-table td {
-  padding: 10px 12px;
+  padding: 10px 8px;
   text-align: left;
   border-bottom: 1px solid var(--color-border);
+}
+
+.nutrition-table th:nth-child(2),
+.nutrition-table td:nth-child(2),
+.nutrition-table th:nth-child(3),
+.nutrition-table td:nth-child(3) {
+  text-align: right;
   white-space: nowrap;
 }
 
@@ -1356,8 +1363,18 @@ a {
     padding: 0 16px;
   }
 
-  .panel {
+  .panel,
+  .nutrition-panel {
     padding: 18px 16px;
+  }
+
+  .nutrition-table {
+    font-size: 0.86rem;
+  }
+
+  .nutrition-table th,
+  .nutrition-table td {
+    padding: 9px 4px;
   }
 
   .kitchen-toolbar {
