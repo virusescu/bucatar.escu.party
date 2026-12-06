@@ -116,7 +116,38 @@ a {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.lang-btn:hover:not(.is-active) {
+  color: var(--color-text);
+}
+
+.lang-btn.is-active {
+  background: var(--color-text);
+  color: var(--color-surface);
 }
 
 .main-content {
@@ -207,7 +238,7 @@ a {
 }
 
 /* ==========================================================================
-   Homepage — Hero, Search, Category Tabs, Recipe Grid
+   Homepage: Hero, Search, Category Tabs, Recipe Grid
    ========================================================================== */
 
 .home-hero {
@@ -417,11 +448,26 @@ a {
   color: #f4b740;
 }
 
-.card-author {
-  margin: -2px 0 0;
-  font-size: 0.82rem;
-  font-weight: 500;
+.card-cook {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
   color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.card-cook .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.card-cook strong {
+  font-weight: 700;
 }
 
 .card-body {
@@ -537,6 +583,18 @@ a {
   color: var(--color-text-muted);
 }
 
+.byline-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.byline-author .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--color-accent);
+}
+
 .byline-author strong {
   color: var(--color-text);
   font-weight: 600;
@@ -624,6 +682,227 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Nutritional Values Panel */
+
+.nutrition-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+
+.nutrition-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.nutrition-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.nutrition-note {
+  margin: 3px 0 0;
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+}
+
+.portion-control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.portion-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.portion-input-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.portion-input {
+  width: 84px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-align: right;
+}
+
+.portion-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.portion-unit {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-right: 4px;
+}
+
+.portion-presets {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.preset-btn {
+  padding: 5px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.preset-btn:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.preset-btn.is-active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.macro-bar-wrap {
+  margin-bottom: 16px;
+}
+
+.macro-bar {
+  display: flex;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: var(--color-surface-subtle);
+  gap: 2px;
+}
+
+.macro-seg {
+  height: 100%;
+}
+
+.seg-protein,
+.dot-protein {
+  background: #2f7a4d;
+}
+
+.seg-carbs,
+.dot-carbs {
+  background: #d9822b;
+}
+
+.seg-fat,
+.dot-fat {
+  background: #c4532a;
+}
+
+.dot-cal {
+  background: var(--color-text);
+}
+
+.macro-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.macro-legend span,
+.metric-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.nutrition-table-wrap {
+  overflow-x: auto;
+}
+
+.nutrition-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.nutrition-table th,
+.nutrition-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.nutrition-table th {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-faint);
+  font-weight: 700;
+}
+
+.nutrition-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.nutrition-table .col-portion {
+  background: rgba(251, 236, 230, 0.45);
+}
+
+.daily-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-subtle);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.daily-pill.is-accent {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.nutrition-footnote {
+  margin: 12px 0 0;
+  font-size: 0.78rem;
+  color: var(--color-text-faint);
 }
 
 /* Kitchen Toolbar */
@@ -883,16 +1162,47 @@ a {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-bg);
-  transition: border-color var(--transition-fast), opacity var(--transition-fast), background var(--transition-fast);
+  transition: border-color 180ms ease, opacity 180ms ease, background 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
-.step-item:hover {
+.step-item.is-upcoming {
+  opacity: 0.76;
+}
+
+.step-item.is-upcoming:hover {
+  opacity: 1;
   border-color: var(--color-border-strong);
 }
 
-.step-item.is-checked {
+.step-item.is-next {
   background: var(--color-surface);
-  opacity: 0.62;
+  border: 2px solid var(--color-accent);
+  border-left-width: 6px;
+  box-shadow: var(--shadow-md);
+  opacity: 1;
+}
+
+.step-item.is-checked {
+  background: var(--color-surface-subtle);
+  border-color: transparent;
+  opacity: 0.48;
+}
+
+.step-item.is-checked:hover {
+  opacity: 0.72;
+}
+
+.next-step-badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 .step-btn {
@@ -911,8 +1221,8 @@ a {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--color-accent);
-  color: var(--color-accent-text);
+  background: var(--color-border-strong);
+  color: var(--color-text);
   font-size: 0.85rem;
   font-weight: 700;
   flex-shrink: 0;
@@ -920,11 +1230,18 @@ a {
   align-items: center;
   justify-content: center;
   margin-top: 1px;
-  transition: background var(--transition-fast);
+  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.step-item.is-next .step-num {
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+  transform: scale(1.08);
 }
 
 .step-item.is-checked .step-num {
   background: var(--color-success);
+  color: var(--color-accent-text);
 }
 
 .step-body {
@@ -935,6 +1252,11 @@ a {
   margin: 0;
   font-size: 1rem;
   line-height: 1.6;
+}
+
+.step-item.is-next .step-text {
+  font-weight: 500;
+  color: var(--color-text);
 }
 
 .step-item.is-checked .step-text {

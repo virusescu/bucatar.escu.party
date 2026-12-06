@@ -1,6 +1,6 @@
 {
   "name": "bucatar.escu.party",
-  "short_name": "Bucatar",
+  "short_name": "bucatar.escu.party",
   "description": "Personal kitchen recipe book",
   "start_url": "./",
   "display": "standalone",

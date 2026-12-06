@@ -10,35 +10,48 @@ description: >-
 
 This repository is a zero-build static recipe website deployed directly to Cloudflare Workers Static Assets (`wrangler.jsonc` serves `.`). Recipes live as individual JSON files under `recipes/<slug>.json`, indexed by `recipes/index.json`, with optional photos in `images/<slug>.webp`.
 
+## Strict Writing & Unit Rules
+
+1. **NEVER use the em dash character (U+2014)** anywhere in recipe text, subtitles, steps, tips, notes, or code. Use standard punctuation instead: `-`, `:`, `;`, `,`, or parentheses `()`.
+2. **Use metric units only**: prefer `g`, `kg`, `ml`, and `l`. Avoid imperial units like `cups`, `oz`, `fl oz`, or `lb` (convert them to grams or milliliters when importing a recipe). Standard spoons (`linguri`, `lingurițe`, `tbsp`, `tsp`) and piece counts are fine when natural.
+3. **Categories & EN/RO translations**:
+   - The UI has an EN/RO language toggle powered by `CATEGORIES` in `js/i18n.js`.
+   - Always set `"category"` in recipe JSON to a canonical English key from `CATEGORIES` in `js/i18n.js` (e.g. `Breakfast`, `Mains`, `Soups`, `Salads`, `Sides`, `Desserts`, `Bakery`, `Appetizers`, `Sauces`, `Drinks`).
+   - If a new recipe requires a category that does not exist yet in `js/i18n.js`, add its `{ en: "...", ro: "..." }` entry to `CATEGORIES` in `js/i18n.js` (and bump `CACHE_NAME` in `sw.js`).
+4. **Nutritional values per 100g**:
+   - Always calculate and include `"nutritionPer100g"` (`calories`, `protein`, `carbs`, `fat`, `defaultPortionGrams`, optional `note`) estimated per 100g of the finished dish (accounting for realistic moisture loss during baking/cooking).
+
 ## Workflows
 
 ### 1. Adding a New Recipe
 
-1. **Read `recipes/index.json`** first to see existing slugs and category names (reuse existing category names when appropriate so tabs stay tidy).
-2. **Choose a clean slug**: lowercase ASCII kebab-case (strip diacritics, e.g. `ciorba-de-burta`, `garlic-butter-pasta`). Ensure it does not collide with an existing slug.
-3. **Preserve the recipe's language**: keep the recipe title, ingredients, steps, and notes in whatever language the user wrote them (Romanian, English, etc.). Keep JSON keys in English.
+1. **Read `recipes/index.json` and `js/i18n.js`** to see existing slugs and available translated category keys.
+2. **Choose a clean slug**: lowercase ASCII kebab-case (strip diacritics, e.g. `ciorba-de-burta`, `cozonac-de-casa`). Ensure it does not collide with an existing slug.
+3. **Preserve the recipe's language**: keep the recipe title, ingredients, steps, and notes in whatever language the user wrote them (Romanian, English, etc.). Keep JSON keys and `"category"` keys in English.
 4. **Structure ingredient quantities for the servings scaler**:
+   - Use metric units (`g`, `kg`, `ml`, `l`) and avoid cups/oz.
    - Use a numeric `amount` (`200`, `0.5`, `1.5`) whenever scalable.
    - Use a 2-element array `[min, max]` for ranges (e.g. `[2, 3]`).
    - Use `null` for non-scalable items ("to taste", "a pinch", "for frying").
    - Put preparation details ("finely chopped", "room temperature") in `note`, not `name`, so lists stay scannable.
    - Set `"optional": true` on optional ingredients.
-5. **Handle recipe photo (if provided)**:
-   - Save to `images/<slug>.webp` (resize to max width ~1200px, quality ~82 using `magick`, `ffmpeg`, or Python `PIL` if available; otherwise copy as `images/<slug>.jpg` or `.png`).
+5. **Estimate `nutritionPer100g`**: compute calories (kcal), protein (g), carbs (g), and fat (g) per 100g of finished dish and include `defaultPortionGrams` (typically `100` or a natural single serving weight).
+6. **Handle recipe photo (if provided)**:
+   - Save to `images/<slug>.webp` (resize to max width ~1200px, quality ~82 using `ffmpeg`, `magick`, or Python `PIL`; otherwise copy as `images/<slug>.jpg` or `.png`).
    - Set `"image": "images/<slug>.webp"` in both `recipes/<slug>.json` and `recipes/index.json`. If no photo is provided, set `"image": null`.
-6. **Write `recipes/<slug>.json`** following the schema below.
-7. **Update `recipes/index.json`**:
+7. **Write `recipes/<slug>.json`** following the schema below.
+8. **Update `recipes/index.json`**:
    - Insert the new summary entry at the top of `recipes` (newest first).
    - Update top-level `"updatedAt"` to today's `YYYY-MM-DD` date.
-8. **Validate JSON**: parse both `recipes/<slug>.json` and `recipes/index.json` (e.g. with PowerShell `Get-Content ... | ConvertFrom-Json` or `python -m json.tool`) to guarantee valid JSON.
-9. **Review before git**: show a concise summary of the created/modified files and **wait for user approval** before running `git add`, `git commit`, and `git push`.
+9. **Validate JSON & check for em dashes**: parse modified JSON files and verify no em dash (U+2014) slipped in.
+10. **Review before git**: show a concise summary of the created/modified files and **wait for user approval** before running `git add`, `git commit`, and `git push`.
 
 ### 2. Editing an Existing Recipe
 
 1. Read `recipes/<slug>.json` (and `recipes/index.json` if you don't know the slug).
-2. Apply the requested edits (quantities, steps, tips, photo, category, etc.).
+2. Apply the requested edits (quantities, steps, tips, photo, category, author, rating, nutrition, notes, etc.).
 3. If any summary field changed (`title`, `subtitle`, `category`, `author`, `rating`, `tags`, `prepMinutes`, `cookMinutes`, `servings`, `servingsUnit`, `image`), update the matching entry in `recipes/index.json` and bump `"updatedAt"`.
-4. Validate modified JSON files.
+4. Validate modified JSON files (and check for em dashes).
 5. Show a concise summary of changes and **wait for user approval** before committing and pushing.
 
 ### 3. Removing a Recipe
@@ -60,7 +73,7 @@ This repository is a zero-build static recipe website deployed directly to Cloud
   "subtitle": "Short one-line description shown on the card and hero.",
   "category": "Mains",
   "author": "Name of original cook / friend (or null)",
-  "rating": 5,
+  "rating": 4.5,
   "tags": ["quick", "pasta"],
   "prepMinutes": 10,
   "cookMinutes": 20,
@@ -69,6 +82,14 @@ This repository is a zero-build static recipe website deployed directly to Cloud
   "image": "images/example-slug.webp",
   "addedAt": "2026-12-06",
   "source": null,
+  "nutritionPer100g": {
+    "calories": 240,
+    "protein": 11.5,
+    "carbs": 28.0,
+    "fat": 9.2,
+    "defaultPortionGrams": 150,
+    "note": "Estimated per 100g finished dish."
+  },
   "ingredientGroups": [
     {
       "title": "Optional Group Heading (empty string if single group)",
@@ -105,7 +126,7 @@ This repository is a zero-build static recipe website deployed directly to Cloud
   "subtitle": "Short one-line description shown on the card and hero.",
   "category": "Mains",
   "author": "Name of original cook / friend (or null)",
-  "rating": 5,
+  "rating": 4.5,
   "tags": ["quick", "pasta"],
   "prepMinutes": 10,
   "cookMinutes": 20,

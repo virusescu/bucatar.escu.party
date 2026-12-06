@@ -60,13 +60,13 @@ export function formatAmount(amount, scale = 1) {
 /**
  * Format minutes into a concise kitchen duration (e.g. "20 min", "1 hr 15 min").
  */
-export function formatDuration(minutes) {
-  if (!minutes || minutes <= 0) return '—';
+export function formatDuration(minutes, labels = { hrShort: 'hr', minShort: 'min' }) {
+  if (!minutes || minutes <= 0) return '-';
   const hrs = Math.floor(minutes / 60);
   const mins = minutes % 60;
-  if (hrs === 0) return `${mins} min`;
-  if (mins === 0) return `${hrs} hr`;
-  return `${hrs} hr ${mins} min`;
+  if (hrs === 0) return `${mins} ${labels.minShort}`;
+  if (mins === 0) return `${hrs} ${labels.hrShort}`;
+  return `${hrs} ${labels.hrShort} ${mins} ${labels.minShort}`;
 }
 
 /**
