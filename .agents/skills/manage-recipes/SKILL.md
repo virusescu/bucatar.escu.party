@@ -18,9 +18,11 @@ This repository is a zero-build static recipe website deployed directly to Cloud
    - The UI has an EN/RO language toggle powered by `CATEGORIES` in `js/i18n.js`.
    - Always set `"category"` in recipe JSON to a canonical English key from `CATEGORIES` in `js/i18n.js` (e.g. `Breakfast`, `Mains`, `Soups`, `Salads`, `Sides`, `Desserts`, `Bakery`, `Appetizers`, `Sauces`, `Drinks`).
    - If a new recipe requires a category that does not exist yet in `js/i18n.js`, add its `{ en: "...", ro: "..." }` entry to `CATEGORIES` in `js/i18n.js` (and bump `CACHE_NAME` in `sw.js`).
-4. **Nutritional values per 100g**:
-   - Always calculate and include `"nutritionPer100g"` (`calories`, `protein`, `carbs`, `fat`, `defaultPortionGrams`, `servingGrams`, optional `servingLabel`, optional `note`) estimated per 100g of the finished edible dish (accounting for realistic moisture loss during baking/cooking and excluding inedible parts like shells or bones).
-   - Set `"servingGrams"` to the estimated edible weight of 1 serving (total finished edible weight divided by `servings`, or 1 slice/piece for baked goods with `"servingLabel"`, e.g. `"1 felie"`). This powers the quick **1 serving (`X g`)** preset button in the nutrition panel.
+4. **Nutritional values per 100g & edible serving weight**:
+   - Always calculate and include `"nutritionPer100g"` (`calories`, `protein`, `carbs`, `fat`, `defaultPortionGrams`, `servingGrams`, optional `servingLabel`, optional `note`) based strictly on the **finished edible weight** of the dish:
+     - Exclude inedible parts (shells, bones, pits, peels, unused frying oil) and account for realistic moisture loss or sauce reduction during cooking/baking.
+     - Set `"servingGrams"` to the estimated edible weight of 1 serving (total finished edible weight divided by `servings`, or 1 slice/piece for baked goods with `"servingLabel"`, e.g. `"1 felie"`). This powers the quick **1 serving (`X g`)** preset button in the nutrition panel.
+     - Whenever inedible parts are excluded (e.g. mussels in shell, bone-in meat/ribs, whole fish), explicitly explain in `"note"` that values are per 100g edible portion and state what 1 serving (`servingGrams`) represents (e.g. half the pan without shells).
 5. **Interactive step timers**:
    - Consider adding `"timers"` to steps that involve explicit waiting, resting, proofing, kneading, simmering, searing, baking, or cooling durations.
    - Each timer entry is `{ "label": "Short descriptive label", "minutes": 15 }` (or `"seconds": 30`, or both). A single step can have multiple timers (users can run multiple timers in parallel). Keep labels short and in the same language as the recipe, and only add timers where they genuinely help while cooking (don't clutter trivial steps).
@@ -39,7 +41,7 @@ This repository is a zero-build static recipe website deployed directly to Cloud
    - Use `null` for non-scalable items ("to taste", "a pinch", "for frying").
    - Put preparation details ("finely chopped", "room temperature") in `note`, not `name`, so lists stay scannable.
    - Set `"optional": true` on optional ingredients.
-5. **Estimate `nutritionPer100g`**: compute calories (kcal), protein (g), carbs (g), and fat (g) per 100g of finished dish and include `defaultPortionGrams` (typically `100` or a natural single serving weight).
+5. **Estimate `nutritionPer100g` & `servingGrams`**: compute calories (kcal), protein (g), carbs (g), and fat (g) per 100g of finished **edible** dish (excluding bones, shells, or other inedible parts, and accounting for cooking moisture loss). Always set `servingGrams` (and optional `servingLabel`), `defaultPortionGrams`, and clarify edible-portion assumptions in `note` whenever relevant.
 6. **Handle recipe photo (if provided)**:
    - Save to `images/<slug>.webp` (resize to max width ~1200px, quality ~82 using `ffmpeg`, `magick`, or Python `PIL`; otherwise copy as `images/<slug>.jpg` or `.png`).
    - Set `"image": "images/<slug>.webp"` in both `recipes/<slug>.json` and `recipes/index.json`. If no photo is provided, set `"image": null`.
