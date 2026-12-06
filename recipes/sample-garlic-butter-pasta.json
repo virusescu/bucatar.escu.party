@@ -1,0 +1,58 @@
+{
+  "slug": "sample-garlic-butter-pasta",
+  "title": "Garlic Butter Parmesan Pasta",
+  "subtitle": "20-minute weeknight comfort pasta with toasted garlic, lemon zest, and fresh parsley.",
+  "category": "Mains",
+  "tags": ["pasta", "quick", "vegetarian", "sample"],
+  "prepMinutes": 5,
+  "cookMinutes": 15,
+  "servings": 2,
+  "servingsUnit": "servings",
+  "image": null,
+  "addedAt": "2026-12-06",
+  "source": null,
+  "ingredientGroups": [
+    {
+      "title": "Main Ingredients",
+      "items": [
+        { "amount": 200, "unit": "g", "name": "spaghetti or linguine" },
+        { "amount": 3, "unit": "tbsp", "name": "unsalted butter" },
+        { "amount": 4, "unit": "cloves", "name": "garlic", "note": "thinly sliced" },
+        { "amount": 0.5, "unit": "tsp", "name": "red pepper flakes", "optional": true },
+        { "amount": 60, "unit": "g", "name": "Parmigiano-Reggiano", "note": "finely grated" },
+        { "amount": null, "unit": "", "name": "Kosher salt & freshly cracked black pepper", "note": "to taste" }
+      ]
+    },
+    {
+      "title": "To Finish",
+      "items": [
+        { "amount": 2, "unit": "tbsp", "name": "fresh flat-leaf parsley", "note": "finely chopped" },
+        { "amount": 0.5, "unit": "", "name": "lemon", "note": "zest only" }
+      ]
+    }
+  ],
+  "stepGroups": [
+    {
+      "title": "",
+      "steps": [
+        {
+          "text": "Bring a large pot of well-salted water to a rolling boil. Cook the pasta until just shy of al dente, reserving 1 cup of starchy pasta water before draining.",
+          "tip": "The water should taste noticeably salty—it seasons the entire dish."
+        },
+        {
+          "text": "Meanwhile, melt the butter in a wide skillet over medium-low heat. Add the sliced garlic and red pepper flakes, cooking gently for 2–3 minutes until fragrant and barely golden—do not let it brown."
+        },
+        {
+          "text": "Transfer the drained pasta straight into the skillet along with a splash of reserved pasta water. Toss vigorously over low heat for 1 minute."
+        },
+        {
+          "text": "Remove from heat, add the grated Parmesan and another splash of pasta water, and toss until glossy and creamy. Fold in parsley and lemon zest, season to taste, and serve immediately."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Save more pasta water than you think you need—the starch is what turns butter and cheese into a silky sauce.",
+    "This is a sample recipe so you can test scaling, checkboxes, and search—feel free to remove it once you add your first real recipe."
+  ]
+}

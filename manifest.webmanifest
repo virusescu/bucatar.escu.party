@@ -1,0 +1,17 @@
+{
+  "name": "bucatar.escu.party",
+  "short_name": "Bucatar",
+  "description": "Personal kitchen recipe book",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#C4532A",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

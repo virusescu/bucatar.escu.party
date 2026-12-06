@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-06",
+  "recipes": [
+    {
+      "slug": "sample-garlic-butter-pasta",
+      "title": "Garlic Butter Parmesan Pasta",
+      "subtitle": "20-minute weeknight comfort pasta with toasted garlic, lemon zest, and fresh parsley.",
+      "category": "Mains",
+      "tags": ["pasta", "quick", "vegetarian", "sample"],
+      "prepMinutes": 5,
+      "cookMinutes": 15,
+      "servings": 2,
+      "image": null,
+      "addedAt": "2026-12-06"
+    }
+  ]
+}

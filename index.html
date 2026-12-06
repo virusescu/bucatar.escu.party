@@ -3,9 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
+  <title>bucatar.escu.party — Personal Recipes</title>
+  <meta name="description" content="Personal collection of favorite kitchen recipes." />
+  <meta name="theme-color" content="#C4532A" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <h1>Hello, World!</h1>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#/" class="brand" aria-label="Home — bucatar.escu.party">
+        <img src="icons/icon.svg" alt="" class="brand-icon" width="32" height="32" />
+        <span class="brand-text">
+          <span class="brand-name">bucatar.escu</span>
+          <span class="brand-sub">kitchen recipes</span>
+        </span>
+      </a>
+      <div id="header-actions" class="header-actions"></div>
+    </div>
+  </header>
+
+  <main id="app" class="container main-content" aria-live="polite">
+    <div class="loading-state">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Loading kitchen...</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>bucatar.escu.party &middot; Made for cooking, works offline.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
