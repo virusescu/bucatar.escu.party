@@ -1,7 +1,22 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-07",
   "recipes": [
+    {
+      "slug": "midii-in-sos-de-vin-si-usturoi",
+      "title": "Midii în Sos de Vin și Usturoi",
+      "subtitle": "Midii fragede gătite la abur în vin alb sec, unt aromat, usturoi, pătrunjel proaspăt și suc de lămâie, perfecte cu pâine caldă.",
+      "category": "Mains",
+      "author": "Adrian",
+      "rating": 5,
+      "tags": ["midii", "fructe de mare", "vin alb", "usturoi", "rapid"],
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "servings": 3,
+      "servingsUnit": "porții",
+      "image": "images/midii-in-sos-de-vin-si-usturoi.webp",
+      "addedAt": "2026-12-07"
+    },
     {
       "slug": "cozonac-de-casa",
       "title": "Cozonac de Casă",

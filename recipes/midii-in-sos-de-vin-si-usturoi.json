@@ -1,0 +1,100 @@
+{
+  "slug": "midii-in-sos-de-vin-si-usturoi",
+  "title": "Midii în Sos de Vin și Usturoi",
+  "subtitle": "Midii fragede gătite la abur în vin alb sec, unt aromat, usturoi, pătrunjel proaspăt și suc de lămâie, perfecte cu pâine caldă.",
+  "category": "Mains",
+  "author": "Adrian",
+  "rating": 5,
+  "tags": ["midii", "fructe de mare", "vin alb", "usturoi", "rapid"],
+  "prepMinutes": 15,
+  "cookMinutes": 15,
+  "servings": 3,
+  "servingsUnit": "porții",
+  "image": "images/midii-in-sos-de-vin-si-usturoi.webp",
+  "addedAt": "2026-12-07",
+  "source": null,
+  "nutritionPer100g": {
+    "calories": 230,
+    "protein": 15.7,
+    "carbs": 6.1,
+    "fat": 15.4,
+    "defaultPortionGrams": 200,
+    "note": "Valori estimate per 100g parte comestibilă (carne de midii și sos, fără cochilii), calculat cu ~75g unt."
+  },
+  "ingredientGroups": [
+    {
+      "title": "",
+      "items": [
+        { "amount": 1.5, "unit": "kg", "name": "midii", "note": "proaspete, în cochilie" },
+        { "amount": 2, "unit": "linguri", "name": "ulei de măsline" },
+        { "amount": [50, 100], "unit": "g", "name": "unt", "note": "după preferință" },
+        { "amount": 6, "unit": "căței", "name": "usturoi", "note": "striviți (4 la călit + 2 la final)" },
+        { "amount": 100, "unit": "ml", "name": "vin alb sec" },
+        { "amount": 0.5, "unit": "legătură", "name": "pătrunjel proaspăt", "note": "tocat fin" },
+        { "amount": 1, "unit": "buc", "name": "lămâie", "note": "doar sucul, plus felii pentru servire" },
+        { "amount": null, "unit": "", "name": "Sare și piper", "note": "după gust" }
+      ]
+    }
+  ],
+  "stepGroups": [
+    {
+      "title": "1. Curățarea midiilor",
+      "steps": [
+        {
+          "text": "Pregătește două vase cu apă rece: pune midiile în primul vas, iar al doilea păstrează-l cu apă curată alături."
+        },
+        {
+          "text": "Ia fiecare midie pe rând și curăță bine cochilia, frecând-o energic cu un burete de sârmă sub jet de apă rece (îndepărtează și eventualele fire/mustăți). Pune fiecare midie curățată în al doilea vas cu apă curată."
+        },
+        {
+          "text": "Când toate midiile sunt curățate, mai clătește-le în câteva ape reci și scurge-le foarte bine chiar înainte să le gătești."
+        }
+      ]
+    },
+    {
+      "title": "2. Gătirea midiilor și a sosului",
+      "steps": [
+        {
+          "text": "Încinge uleiul de măsline și untul într-o tigaie largă (sau o cratiță joasă cu capac). Adaugă 4 căței de usturoi striviți și călește-i foarte scurt, doar până își eliberează aroma (fără să se ardă)."
+        },
+        {
+          "text": "Toarnă vinul alb sec și lasă-l pe foc până începe să fiarbă."
+        },
+        {
+          "text": "Pune midiile scurse în tigaie, amestecă bine, acoperă cu capacul și lasă-le 5 minute la abur. Verifică apoi dacă s-au deschis toate; dacă mai sunt midii închise, amestecă-le, pune capacul la loc și mai lasă-le cel mult 5 minute.",
+          "tip": "Aruncă midiile care rămân închise la final: nu se consumă.",
+          "timers": [
+            { "label": "Gătire midii cu capac", "minutes": 5 },
+            { "label": "Extra (dacă mai sunt închise)", "minutes": 5 }
+          ]
+        },
+        {
+          "text": "Scoate midiile cu o paletă cu găuri pe un platou încăpător. Lasă sosul rămas în tigaie să fiarbă la foc mare 5 minute, cât să scadă ușor și să se lege.",
+          "timers": [
+            { "label": "Reducere sos la foc mare", "minutes": 5 }
+          ]
+        },
+        {
+          "text": "Oprește focul sau dă-l la minim și adaugă restul de 2 căței de usturoi striviți, pătrunjelul tocat fin și sucul de lămâie. Potrivește de sare și piper după gust."
+        }
+      ]
+    },
+    {
+      "title": "3. Servire",
+      "steps": [
+        {
+          "text": "Toarnă o parte din sosul aromat direct peste midiile de pe platou, iar restul păstrează-l într-un bol separat (pentru a lua sos cu ajutorul cochiliilor sau pentru înmuiat pâinea)."
+        },
+        {
+          "text": "Servește imediat cu pâine proaspătă (sau prăjită și frecată cu usturoi), felii de lămâie și un pahar de vin alb sec."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Midiile care nu s-au deschis după gătire nu se consumă.",
+    "Dacă crești cantitatea de unt, crește proporțional și cantitatea de suc de lămâie pentru a păstra sosul echilibrat.",
+    "Merg excelent alături de pâine prăjită frecată cu un cățel de usturoi.",
+    "Poza actuală este temporară (urmează să fie înlocuită cu una proprie)."
+  ]
+}
