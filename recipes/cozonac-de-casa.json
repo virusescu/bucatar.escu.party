@@ -19,6 +19,8 @@
     "carbs": 48.9,
     "fat": 19.3,
     "defaultPortionGrams": 100,
+    "servingGrams": 120,
+    "servingLabel": "1 felie",
     "note": "Valori estimate per 100g produs copt (fără rahat)."
   },
   "ingredientGroups": [

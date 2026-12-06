@@ -19,7 +19,8 @@ This repository is a zero-build static recipe website deployed directly to Cloud
    - Always set `"category"` in recipe JSON to a canonical English key from `CATEGORIES` in `js/i18n.js` (e.g. `Breakfast`, `Mains`, `Soups`, `Salads`, `Sides`, `Desserts`, `Bakery`, `Appetizers`, `Sauces`, `Drinks`).
    - If a new recipe requires a category that does not exist yet in `js/i18n.js`, add its `{ en: "...", ro: "..." }` entry to `CATEGORIES` in `js/i18n.js` (and bump `CACHE_NAME` in `sw.js`).
 4. **Nutritional values per 100g**:
-   - Always calculate and include `"nutritionPer100g"` (`calories`, `protein`, `carbs`, `fat`, `defaultPortionGrams`, optional `note`) estimated per 100g of the finished dish (accounting for realistic moisture loss during baking/cooking).
+   - Always calculate and include `"nutritionPer100g"` (`calories`, `protein`, `carbs`, `fat`, `defaultPortionGrams`, `servingGrams`, optional `servingLabel`, optional `note`) estimated per 100g of the finished edible dish (accounting for realistic moisture loss during baking/cooking and excluding inedible parts like shells or bones).
+   - Set `"servingGrams"` to the estimated edible weight of 1 serving (total finished edible weight divided by `servings`, or 1 slice/piece for baked goods with `"servingLabel"`, e.g. `"1 felie"`). This powers the quick **1 serving (`X g`)** preset button in the nutrition panel.
 5. **Interactive step timers**:
    - Consider adding `"timers"` to steps that involve explicit waiting, resting, proofing, kneading, simmering, searing, baking, or cooling durations.
    - Each timer entry is `{ "label": "Short descriptive label", "minutes": 15 }` (or `"seconds": 30`, or both). A single step can have multiple timers (users can run multiple timers in parallel). Keep labels short and in the same language as the recipe, and only add timers where they genuinely help while cooking (don't clutter trivial steps).
@@ -91,7 +92,9 @@ This repository is a zero-build static recipe website deployed directly to Cloud
     "carbs": 28.0,
     "fat": 9.2,
     "defaultPortionGrams": 150,
-    "note": "Estimated per 100g finished dish."
+    "servingGrams": 250,
+    "servingLabel": "1 serving",
+    "note": "Estimated per 100g finished edible dish."
   },
   "ingredientGroups": [
     {

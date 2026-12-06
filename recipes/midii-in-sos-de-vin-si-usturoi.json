@@ -8,24 +8,25 @@
   "tags": ["midii", "fructe de mare", "vin alb", "usturoi", "rapid"],
   "prepMinutes": 15,
   "cookMinutes": 15,
-  "servings": 3,
+  "servings": 2,
   "servingsUnit": "porții",
   "image": "images/midii-in-sos-de-vin-si-usturoi.webp",
   "addedAt": "2026-12-07",
   "source": null,
   "nutritionPer100g": {
-    "calories": 230,
-    "protein": 15.7,
-    "carbs": 6.1,
-    "fat": 15.4,
-    "defaultPortionGrams": 200,
-    "note": "Valori estimate per 100g parte comestibilă (carne de midii și sos, fără cochilii), calculat cu ~75g unt."
+    "calories": 246,
+    "protein": 13.4,
+    "carbs": 5.9,
+    "fat": 18.4,
+    "defaultPortionGrams": 275,
+    "servingGrams": 275,
+    "note": "Valori estimate per 100g parte comestibilă (carne de midii și sos, fără cochilii; 1 porție = ~275g parte comestibilă, adică jumătate din tigaie)."
   },
   "ingredientGroups": [
     {
       "title": "",
       "items": [
-        { "amount": 1.5, "unit": "kg", "name": "midii", "note": "proaspete, în cochilie" },
+        { "amount": 1, "unit": "kg", "name": "midii", "note": "proaspete, în cochilie" },
         { "amount": 2, "unit": "linguri", "name": "ulei de măsline" },
         { "amount": [50, 100], "unit": "g", "name": "unt", "note": "după preferință" },
         { "amount": 6, "unit": "căței", "name": "usturoi", "note": "striviți (4 la călit + 2 la final)" },

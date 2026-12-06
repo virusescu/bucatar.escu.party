@@ -1,12 +1,15 @@
 /**
  * Parallel kitchen timer manager for bucatar.escu.party.
  * Uses wall-clock timestamps so timers remain accurate across tab sleep,
- * and synthesizes a gentle offline chime via Web Audio API when finished.
+ * and plays a clear repeating kitchen alarm via Web Audio API until stopped.
  */
 
 const timers = new Map();
 const listeners = new Set();
 let tickInterval = null;
+let alarmInterval = null;
+let alarmRingsCount = 0;
+const MAX_ALARM_RINGS = 80; // ~3 minutes safety cap
 let audioCtx = null;
 
 function ensureAudioContext() {
@@ -23,28 +26,97 @@ function ensureAudioContext() {
   }
 }
 
-export function playTimerChime() {
+export function playAlarmBurst() {
   const ctx = ensureAudioContext();
   if (!ctx) return;
   try {
     const now = ctx.currentTime;
-    const notes = [587.33, 880, 1174.66]; // Warm D5 -> A5 -> D6 chime
-    notes.forEach((freq, idx) => {
-      const osc = ctx.createOscillator();
+    // Classic unmistakable 4-beep kitchen timer cadence
+    const beepTimes = [0, 0.16, 0.32, 0.48];
+    beepTimes.forEach((offset) => {
+      const start = now + offset;
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now + idx * 0.14);
-      gain.gain.setValueAtTime(0.0001, now + idx * 0.14);
-      gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.14 + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.55);
-      osc.connect(gain);
+
+      osc1.type = 'triangle';
+      osc1.frequency.setValueAtTime(1046.5, start); // C6
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(1567.98, start); // G6 harmonic
+
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.36, start + 0.012);
+      gain.gain.setValueAtTime(0.32, start + 0.085);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.13);
+
+      osc1.connect(gain);
+      osc2.connect(gain);
       gain.connect(ctx.destination);
-      osc.start(now + idx * 0.14);
-      osc.stop(now + idx * 0.14 + 0.6);
+
+      osc1.start(start);
+      osc2.start(start);
+      osc1.stop(start + 0.14);
+      osc2.stop(start + 0.14);
     });
   } catch {
     // Ignore Web Audio errors on restricted devices
   }
+}
+
+function hasRingingTimers() {
+  for (const timer of timers.values()) {
+    if (timer.status === 'done' && timer.ringing) return true;
+  }
+  return false;
+}
+
+function syncAlarmLoop() {
+  if (hasRingingTimers()) {
+    if (!alarmInterval) {
+      alarmRingsCount = 1;
+      playAlarmBurst();
+      alarmInterval = window.setInterval(() => {
+        if (!hasRingingTimers() || alarmRingsCount >= MAX_ALARM_RINGS) {
+          stopAllAlarms();
+          return;
+        }
+        alarmRingsCount += 1;
+        playAlarmBurst();
+      }, 1900);
+    }
+  } else if (alarmInterval) {
+    window.clearInterval(alarmInterval);
+    alarmInterval = null;
+    alarmRingsCount = 0;
+  }
+}
+
+export function isAlarmRinging() {
+  return hasRingingTimers();
+}
+
+export function stopTimerAlarm(id) {
+  const timer = timers.get(id);
+  if (!timer) return;
+  timer.ringing = false;
+  syncAlarmLoop();
+  notify('state');
+}
+
+export function stopAllAlarms() {
+  let changed = false;
+  for (const timer of timers.values()) {
+    if (timer.ringing) {
+      timer.ringing = false;
+      changed = true;
+    }
+  }
+  if (alarmInterval) {
+    window.clearInterval(alarmInterval);
+    alarmInterval = null;
+    alarmRingsCount = 0;
+  }
+  if (changed) notify('state');
 }
 
 function notify(reason = 'update') {
@@ -78,7 +150,6 @@ function syncInterval() {
 function tick() {
   const now = Date.now();
   let anyStateChange = false;
-  let anyFinished = false;
 
   for (const timer of timers.values()) {
     if (timer.status !== 'running') continue;
@@ -86,16 +157,14 @@ function tick() {
     timer.remainingMs = rem;
     if (rem <= 0) {
       timer.status = 'done';
+      timer.ringing = true;
       timer.endAt = null;
       anyStateChange = true;
-      anyFinished = true;
     }
   }
 
-  if (anyFinished) {
-    playTimerChime();
-  }
   syncInterval();
+  syncAlarmLoop();
   notify(anyStateChange ? 'state' : 'tick');
 }
 
@@ -118,6 +187,7 @@ export function registerTimer({ id, stepId, label, totalSeconds }) {
     totalSeconds: sec,
     remainingMs: sec * 1000,
     status: 'idle',
+    ringing: false,
     endAt: null,
   };
   timers.set(id, timer);
@@ -140,8 +210,10 @@ export function startTimer(id) {
     timer.remainingMs = timer.totalSeconds * 1000;
   }
   timer.status = 'running';
+  timer.ringing = false;
   timer.endAt = Date.now() + timer.remainingMs;
   syncInterval();
+  syncAlarmLoop();
   notify('state');
 }
 
@@ -159,9 +231,11 @@ export function resetTimer(id) {
   const timer = timers.get(id);
   if (!timer) return;
   timer.status = 'idle';
+  timer.ringing = false;
   timer.endAt = null;
   timer.remainingMs = timer.totalSeconds * 1000;
   syncInterval();
+  syncAlarmLoop();
   notify('state');
 }
 
@@ -189,11 +263,13 @@ export function addTimerSeconds(id, deltaSeconds = 60) {
   } else if (timer.status === 'done') {
     timer.remainingMs = deltaMs;
     timer.status = 'running';
+    timer.ringing = false;
     timer.endAt = Date.now() + deltaMs;
   } else {
     timer.remainingMs += deltaMs;
   }
   syncInterval();
+  syncAlarmLoop();
   notify('state');
 }
 
@@ -202,6 +278,7 @@ export function setTimerSeconds(id, newSeconds) {
   if (!timer) return;
   const sec = Math.max(1, Math.round(Number(newSeconds) || 60));
   timer.remainingMs = sec * 1000;
+  timer.ringing = false;
   if (timer.status === 'running') {
     timer.endAt = Date.now() + timer.remainingMs;
   } else if (timer.status === 'done') {
@@ -209,6 +286,7 @@ export function setTimerSeconds(id, newSeconds) {
     timer.endAt = null;
   }
   syncInterval();
+  syncAlarmLoop();
   notify('state');
 }
 

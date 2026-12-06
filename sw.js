@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bucatar-v10';
+const CACHE_NAME = 'bucatar-v12';
 
 const APP_SHELL = [
   './',

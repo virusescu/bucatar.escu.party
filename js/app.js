@@ -9,6 +9,9 @@ import {
   resetTimer,
   addTimerSeconds,
   setTimerSeconds,
+  stopTimerAlarm,
+  stopAllAlarms,
+  isAlarmRinging,
   formatTimerClock,
   subscribeTimers,
 } from './timers.js';
@@ -75,6 +78,7 @@ const ICONS = {
   users: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
   chef: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>`,
   back: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`,
+  arrowUp: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>`,
   sun: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`,
   reset: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>`,
   check: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
@@ -583,6 +587,11 @@ function renderNutritionCard(nutrition, portionGrams) {
   const fPct = Math.max(0, 100 - pPct - cPct);
 
   const presets = [50, 100, 150, 200];
+  const servingGrams =
+    typeof nutrition.servingGrams === 'number' && nutrition.servingGrams > 0
+      ? Math.round(nutrition.servingGrams)
+      : null;
+  const servingLabel = nutrition.servingLabel || null;
 
   return `
     <div class="nutrition-header">
@@ -604,6 +613,11 @@ function renderNutritionCard(nutrition, portionGrams) {
           />
           <span class="portion-unit">g</span>
           <div class="portion-presets">
+            ${
+              servingGrams
+                ? `<button type="button" class="preset-btn is-serving ${grams === servingGrams ? 'is-active' : ''}" data-grams="${servingGrams}">${escapeHtml(ui.oneServingPreset(servingGrams, servingLabel))}</button>`
+                : ''
+            }
             ${presets
               .map(
                 (p) =>
@@ -1045,7 +1059,11 @@ async function renderRecipe(slug) {
       ${notesHtml}
 
       <section class="completion-card" aria-label="${escapeHtml(ui.completionTitle)}">
-        <div class="completion-icon" aria-hidden="true">${ICONS.star}</div>
+        ${
+          typeof recipe.rating === 'number' && recipe.rating > 0
+            ? `<div class="completion-rating">${renderRatingStars(recipe.rating)}</div>`
+            : `<div class="completion-icon" aria-hidden="true">${ICONS.star}</div>`
+        }
         <h2 class="completion-title">${escapeHtml(ui.completionTitle)}</h2>
         <p class="completion-subtitle">${escapeHtml(ui.completionBody)}</p>
         <div class="completion-actions">
@@ -1059,6 +1077,9 @@ async function renderRecipe(slug) {
                 </button>`
               : ''
           }
+          <button type="button" id="completion-top-btn" class="btn">
+            ${ICONS.arrowUp} <span>${escapeHtml(ui.backToTop)}</span>
+          </button>
         </div>
       </section>
 
@@ -1102,6 +1123,10 @@ async function renderRecipe(slug) {
     });
 
     document.getElementById('completion-wake-btn')?.addEventListener('click', toggleWakeLock);
+
+    document.getElementById('completion-top-btn')?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 
     bindNutritionPanel();
     renderInteractiveContent();
@@ -1151,7 +1176,13 @@ function renderTimerChipHtml(timer, ui) {
   }
 
   const stateClass =
-    timer.status === 'running' ? 'is-running' : timer.status === 'paused' ? 'is-paused' : 'is-done';
+    timer.status === 'running'
+      ? 'is-running'
+      : timer.status === 'paused'
+        ? 'is-paused'
+        : timer.ringing
+          ? 'is-done is-ringing'
+          : 'is-done';
   const icon = timer.status === 'done' ? ICONS.bell : ICONS.timer;
   const isEditable = timer.status === 'running' || timer.status === 'paused';
 
@@ -1165,6 +1196,11 @@ function renderTimerChipHtml(timer, ui) {
           : `<span class="timer-chip-time" data-timer-clock="${escapeHtml(timer.id)}">${escapeHtml(clock)}</span>`
       }
       <span class="timer-chip-controls">
+        ${
+          timer.status === 'done' && timer.ringing
+            ? `<button type="button" class="timer-ctrl-btn is-stop-alarm" data-timer-id="${escapeHtml(timer.id)}" data-timer-action="stopAlarm">${escapeHtml(ui.timerStopAlarm)}</button>`
+            : ''
+        }
         ${
           timer.status === 'running'
             ? `<button type="button" class="timer-ctrl-btn" data-timer-id="${escapeHtml(timer.id)}" data-timer-action="pause" aria-label="${escapeHtml(ui.timerPause)}" title="${escapeHtml(ui.timerPause)}">${ICONS.pause}</button>`
@@ -1228,12 +1264,17 @@ function openInlineTimerEdit(triggerEl, id) {
 }
 
 function handleTimerAction(action, id, triggerEl) {
+  if (action === 'stopAllAlarms') {
+    stopAllAlarms();
+    return;
+  }
   if (!id) return;
   if (action === 'start') startTimer(id);
   else if (action === 'pause') pauseTimer(id);
   else if (action === 'reset') resetTimer(id);
   else if (action === 'add60') addTimerSeconds(id, 60);
   else if (action === 'sub60') addTimerSeconds(id, -60);
+  else if (action === 'stopAlarm') stopTimerAlarm(id);
   else if (action === 'edit') openInlineTimerEdit(triggerEl, id);
 }
 
@@ -1265,10 +1306,17 @@ function renderTimersTray() {
   }
 
   const ui = t(state.lang);
+  const ringing = isAlarmRinging();
   timersTrayEl.hidden = false;
+  timersTrayEl.classList.toggle('is-ringing', ringing);
   timersTrayEl.innerHTML = `
-    <div class="timers-tray-header">
-      <span class="timers-tray-title">${ICONS.timer} ${escapeHtml(ui.activeTimers(active.length))}</span>
+    <div class="timers-tray-header ${ringing ? 'is-ringing' : ''}">
+      <span class="timers-tray-title">${ringing ? ICONS.bell : ICONS.timer} ${escapeHtml(ui.activeTimers(active.length))}</span>
+      ${
+        ringing
+          ? `<button type="button" class="tray-stop-alarm-btn" data-timer-action="stopAllAlarms">${escapeHtml(ui.timerStopAlarm)}</button>`
+          : ''
+      }
     </div>
     <div class="timers-tray-list">
       ${active
@@ -1289,6 +1337,11 @@ function renderTimersTray() {
                 }
               </div>
               <div class="tray-timer-actions">
+                ${
+                  isDone && timer.ringing
+                    ? `<button type="button" class="tray-btn is-stop-alarm" data-timer-id="${escapeHtml(timer.id)}" data-timer-action="stopAlarm">${escapeHtml(ui.timerStopAlarm)}</button>`
+                    : ''
+                }
                 ${
                   timer.status === 'running'
                     ? `<button type="button" class="tray-btn" data-timer-id="${escapeHtml(timer.id)}" data-timer-action="pause" aria-label="${escapeHtml(ui.timerPause)}" title="${escapeHtml(ui.timerPause)}">${ICONS.pause}</button>`
