@@ -51,3 +51,40 @@
   --header-height: 68px;
   --transition-fast: 150ms ease;
 }
+
+/* ==========================================================================
+   Christmas Theme Override (data-theme="christmas")
+   ========================================================================== */
+
+:root[data-theme='christmas'] {
+  --color-bg: #f4f8f6;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #e9f2ec;
+  --color-border: #d5e4db;
+  --color-border-strong: #b6cfc0;
+
+  --color-text: #162b1f;
+  --color-text-muted: #3d5a49;
+  --color-text-faint: #6c8577;
+
+  --color-accent: #b5202a;
+  --color-accent-hover: #921720;
+  --color-accent-soft: #fdebed;
+  --color-accent-text: #ffffff;
+
+  --color-amber: #d49b27;
+  --color-amber-soft: #fff6da;
+  --color-amber-border: #ebd189;
+  --color-amber-text: #6a4900;
+
+  --color-success: #1b6b3a;
+  --color-success-soft: #e3f5ea;
+
+  --color-tip-bg: #fff8e4;
+  --color-tip-border: #ebd189;
+  --color-tip-text: #5d3f00;
+
+  --shadow-sm: 0 1px 3px rgba(22, 43, 31, 0.06);
+  --shadow-md: 0 6px 20px rgba(22, 43, 31, 0.08);
+  --shadow-lg: 0 14px 36px rgba(22, 43, 31, 0.12);
+}

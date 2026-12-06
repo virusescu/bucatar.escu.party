@@ -221,6 +221,163 @@ a {
   color: var(--color-success);
 }
 
+.btn-christmas {
+  padding: 6px 11px;
+  font-size: 0.92rem;
+  line-height: 1;
+}
+
+.btn-christmas.is-active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-text);
+  box-shadow: 0 0 0 3px rgba(181, 32, 42, 0.16);
+}
+
+.btn-christmas.is-active:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+/* Christmas Theme Decorative Accents */
+
+:root[data-theme='christmas'] body {
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(181, 32, 42, 0.05) 0%, transparent 38%),
+    radial-gradient(circle at 88% 14%, rgba(27, 107, 58, 0.07) 0%, transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(212, 155, 39, 0.06) 0%, transparent 45%);
+  background-attachment: fixed;
+}
+
+:root[data-theme='christmas'] .site-header {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom-color: rgba(27, 107, 58, 0.22);
+}
+
+:root[data-theme='christmas'] .brand-name {
+  color: #1b5e3a;
+}
+
+:root[data-theme='christmas'] .lang-btn.is-active,
+:root[data-theme='christmas'] .cat-pill.is-active {
+  background: #1b6b3a;
+  border-color: #1b6b3a;
+  color: #ffffff;
+}
+
+:root[data-theme='christmas'] .card-category,
+:root[data-theme='christmas'] .recipe-badge {
+  background: #e8f5ed;
+  border-color: #b7dcc5;
+  color: #16522d;
+}
+
+:root[data-theme='christmas'] .card-cook {
+  background: #fdebed;
+  color: #9e1c25;
+}
+
+:root[data-theme='christmas'] .group-heading {
+  color: #1b6b3a;
+}
+
+:root[data-theme='christmas'] .completion-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f6fbf8 100%);
+  border-color: #c5dfd0;
+}
+
+/* Festive String Lights Bar under Header */
+
+.christmas-lights {
+  display: none;
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  height: 16px;
+  z-index: 29;
+  pointer-events: none;
+  overflow: hidden;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 0 12px;
+}
+
+:root[data-theme='christmas'] .christmas-lights {
+  display: flex;
+}
+
+.christmas-lights::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #1b5e3a, #2d7a4d, #1b5e3a);
+  opacity: 0.65;
+}
+
+.light-bulb {
+  position: relative;
+  width: 8px;
+  height: 11px;
+  margin-top: 2px;
+  border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+  background: var(--bulb-color, #e63946);
+  box-shadow: 0 2px 8px var(--bulb-color, #e63946);
+  animation: bulb-twinkle 2.6s ease-in-out infinite;
+  animation-delay: var(--bulb-delay, 0s);
+}
+
+.light-bulb::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 2px;
+  width: 4px;
+  height: 3px;
+  border-radius: 1px;
+  background: #1b4332;
+}
+
+@keyframes bulb-twinkle {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+/* Falling Snow Canvas */
+
+.snow-canvas {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 40;
+  pointer-events: none;
+}
+
+:root[data-theme='christmas'] .snow-canvas {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light-bulb {
+    animation: none;
+  }
+
+  .snow-canvas {
+    display: none !important;
+  }
+}
+
 .btn-ghost {
   border-color: transparent;
   background: transparent;
@@ -1814,6 +1971,8 @@ a {
 
   .site-header,
   .site-footer,
+  .christmas-lights,
+  .snow-canvas,
   .recipe-nav,
   .kitchen-toolbar,
   .portion-control,

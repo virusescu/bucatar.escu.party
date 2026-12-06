@@ -17,6 +17,8 @@ const appEl = document.getElementById('app');
 const headerActionsEl = document.getElementById('header-actions');
 const footerCopyEl = document.getElementById('footer-copy');
 const timersTrayEl = document.getElementById('timers-tray');
+const christmasLightsEl = document.getElementById('christmas-lights');
+const snowCanvasEl = document.getElementById('snow-canvas');
 
 const DAILY_REFERENCE = {
   calories: 2000,
@@ -35,8 +37,19 @@ function loadLang() {
   return 'en';
 }
 
+function loadTheme() {
+  try {
+    const saved = localStorage.getItem('bucatar:theme');
+    if (saved === 'christmas') return 'christmas';
+  } catch {
+    // Ignore storage errors
+  }
+  return 'default';
+}
+
 const state = {
   lang: loadLang(),
+  theme: loadTheme(),
   index: null,
   recipeCache: new Map(),
   activeCategory: 'All',
@@ -127,6 +140,20 @@ function renderHeaderActions({ showWakeLock = false } = {}) {
       `
       : '';
 
+  const isChristmas = state.theme === 'christmas';
+  const christmasHtml = `
+    <button
+      id="christmas-theme-btn"
+      type="button"
+      class="btn btn-christmas ${isChristmas ? 'is-active' : ''}"
+      aria-pressed="${isChristmas}"
+      aria-label="${escapeHtml(ui.christmasTheme)}"
+      title="${escapeHtml(ui.christmasTheme)}"
+    >
+      <span aria-hidden="true">${isChristmas ? '❄️' : '🎄'}</span>
+    </button>
+  `;
+
   const langHtml = `
     <div class="lang-toggle" role="group" aria-label="Language">
       <button type="button" class="lang-btn ${state.lang === 'en' ? 'is-active' : ''}" data-lang="en" aria-pressed="${state.lang === 'en'}">EN</button>
@@ -134,9 +161,10 @@ function renderHeaderActions({ showWakeLock = false } = {}) {
     </div>
   `;
 
-  headerActionsEl.innerHTML = `${wakeHtml}${langHtml}`;
+  headerActionsEl.innerHTML = `${wakeHtml}${christmasHtml}${langHtml}`;
 
   document.getElementById('wake-lock-btn')?.addEventListener('click', toggleWakeLock);
+  document.getElementById('christmas-theme-btn')?.addEventListener('click', toggleChristmasTheme);
   headerActionsEl.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (btn.dataset.lang !== state.lang) {
@@ -1308,6 +1336,165 @@ function refreshTimersUI(reason) {
 subscribeTimers(refreshTimersUI);
 
 /* ==========================================================================
+   Christmas Theme (String Lights + Gentle Falling Snow)
+   ========================================================================== */
+
+const BULB_COLORS = ['#d62828', '#2a9d4e', '#e9b949', '#3a86ff', '#e76f51', '#c1121f'];
+let snowRafId = null;
+let snowFlakes = [];
+
+function populateChristmasLights() {
+  if (!christmasLightsEl) return;
+  const count = Math.max(12, Math.min(36, Math.floor(window.innerWidth / 44)));
+  if (christmasLightsEl.childElementCount === count) return;
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < count; i += 1) {
+    const bulb = document.createElement('span');
+    bulb.className = 'light-bulb';
+    bulb.style.setProperty('--bulb-color', BULB_COLORS[i % BULB_COLORS.length]);
+    bulb.style.setProperty('--bulb-delay', `${((i * 0.37) % 2.4).toFixed(2)}s`);
+    frag.appendChild(bulb);
+  }
+  christmasLightsEl.innerHTML = '';
+  christmasLightsEl.appendChild(frag);
+}
+
+function resizeSnowCanvas() {
+  if (!snowCanvasEl) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  snowCanvasEl.width = Math.floor(window.innerWidth * dpr);
+  snowCanvasEl.height = Math.floor(window.innerHeight * dpr);
+  const ctx = snowCanvasEl.getContext('2d');
+  if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function initSnowFlakes() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const count = Math.max(36, Math.min(75, Math.floor(w / 22)));
+  snowFlakes = Array.from({ length: count }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: 1.6 + Math.random() * 3.1,
+    speedY: 0.45 + Math.random() * 0.95,
+    drift: (Math.random() - 0.5) * 0.35,
+    phase: Math.random() * Math.PI * 2,
+    alpha: 0.45 + Math.random() * 0.45,
+  }));
+}
+
+function drawSnowFrame() {
+  if (state.theme !== 'christmas' || document.hidden || !snowCanvasEl) {
+    snowRafId = null;
+    return;
+  }
+  const ctx = snowCanvasEl.getContext('2d');
+  if (!ctx) return;
+
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  ctx.clearRect(0, 0, w, h);
+
+  for (const f of snowFlakes) {
+    f.phase += 0.012;
+    f.y += f.speedY;
+    f.x += f.drift + Math.sin(f.phase) * 0.32;
+
+    if (f.y > h + f.r) {
+      f.y = -f.r * 2;
+      f.x = Math.random() * w;
+    } else if (f.x < -10) {
+      f.x = w + 10;
+    } else if (f.x > w + 10) {
+      f.x = -10;
+    }
+
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+    ctx.shadowColor = 'rgba(130, 175, 195, 0.45)';
+    ctx.shadowBlur = 4;
+    ctx.fill();
+  }
+
+  snowRafId = window.requestAnimationFrame(drawSnowFrame);
+}
+
+function stopSnow() {
+  if (snowRafId) {
+    window.cancelAnimationFrame(snowRafId);
+    snowRafId = null;
+  }
+  if (snowCanvasEl) {
+    const ctx = snowCanvasEl.getContext('2d');
+    if (ctx) ctx.clearRect(0, 0, snowCanvasEl.width, snowCanvasEl.height);
+  }
+}
+
+function startSnow() {
+  if (!snowCanvasEl) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    stopSnow();
+    return;
+  }
+  resizeSnowCanvas();
+  if (snowFlakes.length === 0) initSnowFlakes();
+  if (!snowRafId) {
+    snowRafId = window.requestAnimationFrame(drawSnowFrame);
+  }
+}
+
+function applyTheme(theme) {
+  state.theme = theme === 'christmas' ? 'christmas' : 'default';
+  const isChristmas = state.theme === 'christmas';
+  if (isChristmas) {
+    document.documentElement.setAttribute('data-theme', 'christmas');
+    populateChristmasLights();
+    startSnow();
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    stopSnow();
+  }
+
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute('content', isChristmas ? '#B5202A' : '#4A2C18');
+  }
+
+  const btn = document.getElementById('christmas-theme-btn');
+  if (btn) {
+    btn.classList.toggle('is-active', isChristmas);
+    btn.setAttribute('aria-pressed', String(isChristmas));
+    const iconSpan = btn.querySelector('span');
+    if (iconSpan) iconSpan.textContent = isChristmas ? '❄️' : '🎄';
+  }
+}
+
+function toggleChristmasTheme() {
+  const next = state.theme === 'christmas' ? 'default' : 'christmas';
+  try {
+    localStorage.setItem('bucatar:theme', next);
+  } catch {
+    // Ignore storage errors
+  }
+  applyTheme(next);
+}
+
+window.addEventListener('resize', () => {
+  if (state.theme === 'christmas') {
+    populateChristmasLights();
+    resizeSnowCanvas();
+  }
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (state.theme === 'christmas') {
+    if (document.hidden) stopSnow();
+    else startSnow();
+  }
+});
+
+/* ==========================================================================
    Router & Init
    ========================================================================== */
 
@@ -1321,6 +1508,7 @@ function route() {
   }
 }
 
+applyTheme(state.theme);
 updateChrome();
 window.addEventListener('hashchange', route);
 route();
