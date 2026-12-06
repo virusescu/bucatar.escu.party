@@ -1401,6 +1401,8 @@ subscribeTimers(refreshTimersUI);
 const BULB_COLORS = ['#ffe082', '#ff4d5a', '#4ade80', '#ffd166', '#60a5fa', '#ff5964'];
 let snowRafId = null;
 let snowFlakes = [];
+let snowCssW = 0;
+let snowCssH = 0;
 
 function populateChristmasLights() {
   if (!christmasLightsEl) return;
@@ -1420,16 +1422,28 @@ function populateChristmasLights() {
 
 function resizeSnowCanvas() {
   if (!snowCanvasEl) return;
+  const w = Math.max(1, Math.round(snowCanvasEl.clientWidth || window.innerWidth));
+  const h = Math.max(1, Math.round(snowCanvasEl.clientHeight || window.innerHeight));
+  if (w === snowCssW && h === snowCssH) return;
+  const prevH = snowCssH;
+  snowCssW = w;
+  snowCssH = h;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  snowCanvasEl.width = Math.floor(window.innerWidth * dpr);
-  snowCanvasEl.height = Math.floor(window.innerHeight * dpr);
+  snowCanvasEl.width = Math.floor(w * dpr);
+  snowCanvasEl.height = Math.floor(h * dpr);
   const ctx = snowCanvasEl.getContext('2d');
   if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (prevH > 0 && snowFlakes.length > 0 && h > prevH) {
+    const ratio = h / prevH;
+    for (const f of snowFlakes) {
+      f.y *= ratio;
+    }
+  }
 }
 
 function initSnowFlakes() {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
+  const w = snowCssW || window.innerWidth;
+  const h = snowCssH || window.innerHeight;
   const count = Math.max(36, Math.min(75, Math.floor(w / 22)));
   snowFlakes = Array.from({ length: count }, () => ({
     x: Math.random() * w,
@@ -1447,11 +1461,12 @@ function drawSnowFrame() {
     snowRafId = null;
     return;
   }
+  resizeSnowCanvas();
   const ctx = snowCanvasEl.getContext('2d');
   if (!ctx) return;
 
-  const w = window.innerWidth;
-  const h = window.innerHeight;
+  const w = snowCssW || window.innerWidth;
+  const h = snowCssH || window.innerHeight;
   ctx.clearRect(0, 0, w, h);
 
   for (const f of snowFlakes) {
