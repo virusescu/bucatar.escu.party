@@ -231,6 +231,11 @@ a {
   border-color: transparent;
 }
 
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 0.78rem;
+}
+
 .icon {
   width: 17px;
   height: 17px;

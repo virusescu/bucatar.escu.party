@@ -489,10 +489,32 @@ function fmtPct(val, ref) {
   return `${Math.round((val / ref) * 100)}%`;
 }
 
+function renderNutritionRows(nutrition, grams) {
+  const ui = t(state.lang);
+  const factor = grams / 100;
+  const rows = [
+    { label: ui.calories, val: nutrition.calories || 0, ref: DAILY_REFERENCE.calories, isKcal: true, dot: 'dot-cal' },
+    { label: ui.protein, val: nutrition.protein || 0, ref: DAILY_REFERENCE.protein, isKcal: false, dot: 'dot-protein' },
+    { label: ui.carbs, val: nutrition.carbs || 0, ref: DAILY_REFERENCE.carbs, isKcal: false, dot: 'dot-carbs' },
+    { label: ui.fat, val: nutrition.fat || 0, ref: DAILY_REFERENCE.fat, isKcal: false, dot: 'dot-fat' },
+  ];
+
+  return rows
+    .map(
+      (r) => `
+      <tr>
+        <td><span class="metric-cell"><i class="dot ${r.dot}"></i>${escapeHtml(r.label)}</span></td>
+        <td><strong>${escapeHtml(fmtMacro(r.val * factor, r.isKcal))}</strong></td>
+        <td><span class="daily-pill ${grams !== 100 ? 'is-accent' : ''}">${escapeHtml(fmtPct(r.val * factor, r.ref))}</span></td>
+      </tr>
+    `
+    )
+    .join('');
+}
+
 function renderNutritionCard(nutrition, portionGrams) {
   const ui = t(state.lang);
   const grams = Math.max(1, Number(portionGrams) || 100);
-  const factor = grams / 100;
 
   const pCal = (nutrition.protein || 0) * 4;
   const cCal = (nutrition.carbs || 0) * 4;
@@ -501,13 +523,6 @@ function renderNutritionCard(nutrition, portionGrams) {
   const pPct = Math.round((pCal / macroTotalCal) * 100);
   const cPct = Math.round((cCal / macroTotalCal) * 100);
   const fPct = Math.max(0, 100 - pPct - cPct);
-
-  const rows = [
-    { key: 'calories', label: ui.calories, val: nutrition.calories || 0, ref: DAILY_REFERENCE.calories, isKcal: true, dot: 'dot-cal' },
-    { key: 'protein', label: ui.protein, val: nutrition.protein || 0, ref: DAILY_REFERENCE.protein, isKcal: false, dot: 'dot-protein' },
-    { key: 'carbs', label: ui.carbs, val: nutrition.carbs || 0, ref: DAILY_REFERENCE.carbs, isKcal: false, dot: 'dot-carbs' },
-    { key: 'fat', label: ui.fat, val: nutrition.fat || 0, ref: DAILY_REFERENCE.fat, isKcal: false, dot: 'dot-fat' },
-  ];
 
   const presets = [50, 100, 150, 200];
 
@@ -538,6 +553,9 @@ function renderNutritionCard(nutrition, portionGrams) {
               )
               .join('')}
           </div>
+          <button type="button" id="portion-reset-btn" class="btn btn-ghost btn-sm" ${grams === 100 ? 'hidden' : ''}>
+            ${ICONS.reset} ${escapeHtml(ui.resetTo100g)}
+          </button>
         </div>
       </div>
     </div>
@@ -560,26 +578,12 @@ function renderNutritionCard(nutrition, portionGrams) {
         <thead>
           <tr>
             <th>${escapeHtml(ui.nutritionMetric)}</th>
-            <th>${escapeHtml(ui.nutritionPer100g)}</th>
-            <th>${escapeHtml(ui.nutritionDaily100g)}</th>
-            <th class="col-portion">${escapeHtml(ui.nutritionYourServing(grams))}</th>
-            <th class="col-portion">${escapeHtml(ui.nutritionDailyServing(grams))}</th>
+            <th id="nutrition-amount-col">${escapeHtml(ui.nutritionYourServing(grams))}</th>
+            <th>${escapeHtml(ui.nutritionDailyServing)}</th>
           </tr>
         </thead>
-        <tbody>
-          ${rows
-            .map(
-              (r) => `
-            <tr>
-              <td><span class="metric-cell"><i class="dot ${r.dot}"></i>${escapeHtml(r.label)}</span></td>
-              <td>${escapeHtml(fmtMacro(r.val, r.isKcal))}</td>
-              <td><span class="daily-pill">${escapeHtml(fmtPct(r.val, r.ref))}</span></td>
-              <td class="col-portion"><strong>${escapeHtml(fmtMacro(r.val * factor, r.isKcal))}</strong></td>
-              <td class="col-portion"><span class="daily-pill is-accent">${escapeHtml(fmtPct(r.val * factor, r.ref))}</span></td>
-            </tr>
-          `
-            )
-            .join('')}
+        <tbody id="nutrition-tbody">
+          ${renderNutritionRows(nutrition, grams)}
         </tbody>
       </table>
     </div>
@@ -625,19 +629,43 @@ async function renderRecipe(slug) {
       panelEl.innerHTML = renderNutritionCard(recipe.nutritionPer100g, progress.portionGrams);
 
       const inputEl = document.getElementById('portion-grams-input');
-      inputEl?.addEventListener('change', () => {
-        const val = Math.max(1, Math.min(5000, Number(inputEl.value) || 100));
-        progress.portionGrams = val;
+      const resetEl = document.getElementById('portion-reset-btn');
+      const amountColEl = document.getElementById('nutrition-amount-col');
+      const tbodyEl = document.getElementById('nutrition-tbody');
+      const presetBtns = panelEl.querySelectorAll('.preset-btn');
+
+      function applyPortion(val, syncInput = false) {
+        const clamped = Math.max(1, Math.min(5000, Number(val) || 100));
+        progress.portionGrams = clamped;
         saveProgress(slug, progress);
-        bindNutritionPanel();
+        if (syncInput && inputEl) inputEl.value = String(clamped);
+        if (amountColEl) amountColEl.textContent = ui.nutritionYourServing(clamped);
+        if (tbodyEl) tbodyEl.innerHTML = renderNutritionRows(recipe.nutritionPer100g, clamped);
+        if (resetEl) resetEl.hidden = clamped === 100;
+        presetBtns.forEach((b) => {
+          b.classList.toggle('is-active', Number(b.dataset.grams) === clamped);
+        });
+      }
+
+      inputEl?.addEventListener('input', () => {
+        const raw = Number(inputEl.value);
+        if (Number.isFinite(raw) && raw > 0) {
+          applyPortion(raw, false);
+        }
       });
 
-      panelEl.querySelectorAll('.preset-btn').forEach((btn) => {
+      inputEl?.addEventListener('change', () => {
+        applyPortion(inputEl.value, true);
+      });
+
+      presetBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          progress.portionGrams = Number(btn.dataset.grams) || 100;
-          saveProgress(slug, progress);
-          bindNutritionPanel();
+          applyPortion(Number(btn.dataset.grams) || 100, true);
         });
+      });
+
+      resetEl?.addEventListener('click', () => {
+        applyPortion(100, true);
       });
     }
 
