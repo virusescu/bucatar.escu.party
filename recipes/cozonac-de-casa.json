@@ -70,7 +70,10 @@
         },
         {
           "text": "Toarnă laptele călduț și amestecă, apoi adaugă 2 linguri de făină (din 1 kg) și omogenizează până obții o consistență de smântână subțire. Acoperă bolul și lasă-l la cald 15 minute, până face un strat gros de spumă și își dublează/triplează volumul.",
-          "tip": "Temperatura laptelui (35-38°C) este esențială: dacă pare fierbinte la deget, lasă-l să se răcorească înainte să îl torni peste drojdie."
+          "tip": "Temperatura laptelui (35-38°C) este esențială: dacă pare fierbinte la deget, lasă-l să se răcorească înainte să îl torni peste drojdie.",
+          "timers": [
+            { "label": "Odihnă maia", "minutes": 15 }
+          ]
         }
       ]
     },
@@ -93,14 +96,21 @@
       "title": "3. Frământarea la robot (25-30 minute)",
       "steps": [
         {
-          "text": "Montează cârligul metalic de aluat. Pune în bolul robotului făina rămasă, maiaua, gălbenușurile cu sare și laptele călduț (verifică să nu frigă). Pornește pe viteza 1 timp de 2 minute (să nu zboare făina), apoi treci pe viteza 2 (maxim 3) timp de 8-10 minute. Dacă rămâne făină lipită pe fund/pereți, oprește 5 secunde, desprinde-o cu o spatulă spre centru și continuă; dacă e prea uscat, adaugă 1-2 linguri din laptele de rezervă."
+          "text": "Montează cârligul metalic de aluat. Pune în bolul robotului făina rămasă, maiaua, gălbenușurile cu sare și laptele călduț (verifică să nu frigă). Pornește pe viteza 1 timp de 2 minute (să nu zboare făina), apoi treci pe viteza 2 (maxim 3) timp de 8-10 minute. Dacă rămâne făină lipită pe fund/pereți, oprește 5 secunde, desprinde-o cu o spatulă spre centru și continuă; dacă e prea uscat, adaugă 1-2 linguri din laptele de rezervă.",
+          "timers": [
+            { "label": "Viteza 1", "minutes": 2 },
+            { "label": "Frământare viteza 2", "minutes": 10 }
+          ]
         },
         {
           "text": "Încorporarea grăsimilor: pe viteza 2, adaugă cele 150 g unt moale în 4-5 tranșe (nu adaugi tranșa următoare până nu dispare complet cea dinainte). Apoi toarnă cei 50 ml ulei în 2-3 tranșe, lăsându-l să se absoarbă."
         },
         {
           "text": "Mai lasă robotul 10-15 minute pe viteza 2, până aluatul se adună într-o bilă netedă, lucioasă și curăță pereții bolului.",
-          "tip": "Testul ferestrei: cu degetele unse cu ulei, rupe o bucățică cât o nucă și întinde-o ușor. Dacă devine translucidă fără să se rupă, e gata. Dacă se rupe, mai frământă 3-5 minute."
+          "tip": "Testul ferestrei: cu degetele unse cu ulei, rupe o bucățică cât o nucă și întinde-o ușor. Dacă devine translucidă fără să se rupă, e gata. Dacă se rupe, mai frământă 3-5 minute.",
+          "timers": [
+            { "label": "Frământare finală", "minutes": 12 }
+          ]
         }
       ]
     },
@@ -108,7 +118,10 @@
       "title": "4. Prima dospire (1,5 - 2 ore)",
       "steps": [
         {
-          "text": "Unge un bol mare cu puțin ulei, pune aluatul în el și acoperă-l etanș cu folie alimentară. Lasă-l la cald (ferit de curenți, dar nu lipit de flacără/calorifer încins) 1,5 - 2 ore, până își dublează volumul și are cupola bombată."
+          "text": "Unge un bol mare cu puțin ulei, pune aluatul în el și acoperă-l etanș cu folie alimentară. Lasă-l la cald (ferit de curenți, dar nu lipit de flacără/calorifer încins) 1,5 - 2 ore, până își dublează volumul și are cupola bombată.",
+          "timers": [
+            { "label": "Prima dospire", "minutes": 90 }
+          ]
         }
       ]
     },
@@ -146,10 +159,16 @@
       "title": "7. A doua dospire și preîncălzirea (45-60 minute)",
       "steps": [
         {
-          "text": "Acoperă tăvile lejer cu un prosop curat și lasă-le la cald 45-60 minute, până aluatul ajunge la nivelul marginii de sus a tăvii."
+          "text": "Acoperă tăvile lejer cu un prosop curat și lasă-le la cald 45-60 minute, până aluatul ajunge la nivelul marginii de sus a tăvii.",
+          "timers": [
+            { "label": "A doua dospire", "minutes": 50 }
+          ]
         },
         {
-          "text": "Cu 20 de minute înainte să îi bagi, pornește cuptorul la 175°C static (căldură sus-jos) sau 160°C cu ventilație. Chiar înainte de coacere, unge cozonacii ușor deasupra cu 1 gălbenuș + 2 linguri lapte (fără să apeși, ca să nu îi dezumfli) și opțional presară zahăr tos."
+          "text": "Cu 20 de minute înainte să îi bagi, pornește cuptorul la 175°C static (căldură sus-jos) sau 160°C cu ventilație. Chiar înainte de coacere, unge cozonacii ușor deasupra cu 1 gălbenuș + 2 linguri lapte (fără să apeși, ca să nu îi dezumfli) și opțional presară zahăr tos.",
+          "timers": [
+            { "label": "Preîncălzire cuptor", "minutes": 20 }
+          ]
         }
       ]
     },
@@ -158,7 +177,11 @@
       "steps": [
         {
           "text": "Așază tăvile pe a doua treaptă de jos, cu spațiu între ele. Primele 25 de minute nu deschide ușa cuptorului.",
-          "tip": "Primele 25 de minute sunt decisive pentru creșterea în cuptor: deschiderea ușii poate face cozonacii să se lase."
+          "tip": "Primele 25 de minute sunt decisive pentru creșterea în cuptor: deschiderea ușii poate face cozonacii să se lase.",
+          "timers": [
+            { "label": "Coacere (până la folie)", "minutes": 25 },
+            { "label": "Coacere totală", "minutes": 45 }
+          ]
         },
         {
           "text": "La minutul 25-30, când au prins culoarea aurie-maronie dorită, așază rapid o foaie de folie de aluminiu lejer deasupra lor, ca să nu se ardă."
@@ -172,14 +195,23 @@
       "title": "9. Răcirea și păstrarea (minim 1-2 ore)",
       "steps": [
         {
-          "text": "Scoate tăvile imediat din cuptor și dă jos folia de aluminiu. Lasă-i 5 minute în tăvi să se stabilizeze, apoi trage-i afară de marginile hârtiei de copt, desprinde hârtia și așază-i culcați pe o parte pe un grătar sau prosop curat."
+          "text": "Scoate tăvile imediat din cuptor și dă jos folia de aluminiu. Lasă-i 5 minute în tăvi să se stabilizeze, apoi trage-i afară de marginile hârtiei de copt, desprinde hârtia și așază-i culcați pe o parte pe un grătar sau prosop curat.",
+          "timers": [
+            { "label": "Stabilizare în tăvi", "minutes": 5 }
+          ]
         },
         {
           "text": "După 10-15 minute, întoarce-i pe partea cealaltă (previne lăsarea sub propria greutate) și acoperă-i lejer cu un singur prosop subțire de bumbac (înmoaie coaja).",
-          "tip": "Culcarea pe o parte și întoarcerea lor la 10-15 minute păstrează forma înaltă și aerată a cozonacului."
+          "tip": "Culcarea pe o parte și întoarcerea lor la 10-15 minute păstrează forma înaltă și aerată a cozonacului.",
+          "timers": [
+            { "label": "Întoarcere cozonaci", "minutes": 12 }
+          ]
         },
         {
-          "text": "Nu îi tăia minim 1 oră (ideal 1,5-2 ore), altfel miezul se clisează. Taie doar cu cuțit cu zimți. Când sunt complet reci (după 3-4 ore), pune-i în pungi închise etanș sau folie alimentară ca să rămână moi mai multe zile."
+          "text": "Nu îi tăia minim 1 oră (ideal 1,5-2 ore), altfel miezul se clisează. Taie doar cu cuțit cu zimți. Când sunt complet reci (după 3-4 ore), pune-i în pungi închise etanș sau folie alimentară ca să rămână moi mai multe zile.",
+          "timers": [
+            { "label": "Răcire minimă", "minutes": 60 }
+          ]
         }
       ]
     }

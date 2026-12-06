@@ -20,6 +20,9 @@ This repository is a zero-build static recipe website deployed directly to Cloud
    - If a new recipe requires a category that does not exist yet in `js/i18n.js`, add its `{ en: "...", ro: "..." }` entry to `CATEGORIES` in `js/i18n.js` (and bump `CACHE_NAME` in `sw.js`).
 4. **Nutritional values per 100g**:
    - Always calculate and include `"nutritionPer100g"` (`calories`, `protein`, `carbs`, `fat`, `defaultPortionGrams`, optional `note`) estimated per 100g of the finished dish (accounting for realistic moisture loss during baking/cooking).
+5. **Interactive step timers**:
+   - Consider adding `"timers"` to steps that involve explicit waiting, resting, proofing, kneading, simmering, searing, baking, or cooling durations.
+   - Each timer entry is `{ "label": "Short descriptive label", "minutes": 15 }` (or `"seconds": 30`, or both). A single step can have multiple timers (users can run multiple timers in parallel). Keep labels short and in the same language as the recipe, and only add timers where they genuinely help while cooking (don't clutter trivial steps).
 
 ## Workflows
 
@@ -106,7 +109,10 @@ This repository is a zero-build static recipe website deployed directly to Cloud
       "steps": [
         {
           "text": "Clear, actionable step text.",
-          "tip": "Optional chef tip shown in a callout under the step."
+          "tip": "Optional chef tip shown in a callout under the step.",
+          "timers": [
+            { "label": "Simmer sauce", "minutes": 15 }
+          ]
         }
       ]
     }

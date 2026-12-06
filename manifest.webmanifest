@@ -4,8 +4,8 @@
   "description": "Personal kitchen recipe book",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#FAF7F2",
-  "theme_color": "#C4532A",
+  "background_color": "#FAF6F0",
+  "theme_color": "#4A2C18",
   "icons": [
     {
       "src": "icons/icon.svg",

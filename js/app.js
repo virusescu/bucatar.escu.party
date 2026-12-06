@@ -1,9 +1,22 @@
 import { escapeHtml, formatAmount, formatDuration } from './format.js';
 import { t, translateCategory } from './i18n.js';
+import {
+  registerTimer,
+  getTimer,
+  getActiveTimers,
+  startTimer,
+  pauseTimer,
+  resetTimer,
+  addTimerSeconds,
+  setTimerSeconds,
+  formatTimerClock,
+  subscribeTimers,
+} from './timers.js';
 
 const appEl = document.getElementById('app');
 const headerActionsEl = document.getElementById('header-actions');
 const footerCopyEl = document.getElementById('footer-copy');
+const timersTrayEl = document.getElementById('timers-tray');
 
 const DAILY_REFERENCE = {
   calories: 2000,
@@ -46,6 +59,12 @@ const ICONS = {
   sun: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`,
   reset: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>`,
   check: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+  copy: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`,
+  print: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>`,
+  timer: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>`,
+  play: `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
+  pause: `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`,
+  bell: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`,
   star: `<svg class="icon star-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.75 4.63 1.12 6.53L12 17.46 6.14 20.55l1.12-6.53-4.75-4.63 6.56-.95L12 2.5z"/></svg>`,
   starHalf: `<svg class="icon star-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="halfStarGrad"><stop offset="50%" stop-color="currentColor"/><stop offset="50%" stop-color="transparent"/></linearGradient></defs><path d="M12 2.5l2.93 5.94 6.56.95-4.75 4.63 1.12 6.53L12 17.46 6.14 20.55l1.12-6.53-4.75-4.63 6.56-.95L12 2.5z" fill="url(#halfStarGrad)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
   starOutline: `<svg class="icon star-icon is-empty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.93 5.94 6.56.95-4.75 4.63 1.12 6.53L12 17.46 6.14 20.55l1.12-6.53-4.75-4.63 6.56-.95L12 2.5z"/></svg>`,
@@ -93,6 +112,7 @@ function updateChrome() {
   if (footerCopyEl) {
     footerCopyEl.textContent = ui.footerCopy;
   }
+  renderTimersTray();
 }
 
 function renderHeaderActions({ showWakeLock = false } = {}) {
@@ -223,16 +243,18 @@ async function toggleWakeLock() {
 }
 
 function updateWakeLockButton() {
-  const btn = document.getElementById('wake-lock-btn');
-  if (!btn) return;
   const ui = t(state.lang);
   const active = Boolean(state.wakeLock);
-  btn.classList.toggle('is-active', active);
-  btn.setAttribute('aria-pressed', String(active));
-  const label = btn.querySelector('.wake-label');
-  if (label) {
-    label.textContent = active ? ui.screenAwake : ui.keepAwake;
-  }
+  ['wake-lock-btn', 'completion-wake-btn'].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+    const label = btn.querySelector('.wake-label');
+    if (label) {
+      label.textContent = active ? ui.screenAwake : ui.keepAwake;
+    }
+  });
 }
 
 document.addEventListener('visibilitychange', () => {
@@ -331,10 +353,12 @@ function renderRecipeCard(r) {
     <a class="recipe-card" href="#/recipe/${encodeURIComponent(r.slug)}">
       <div class="card-media">
         ${mediaHtml}
-        <span class="card-category">${escapeHtml(categoryLabel)}</span>
-        ${ratingBadge}
       </div>
       <div class="card-body">
+        <div class="card-top-row">
+          <span class="card-category">${escapeHtml(categoryLabel)}</span>
+          ${ratingBadge}
+        </div>
         <h2 class="card-title">${escapeHtml(r.title)}</h2>
         ${
           r.author
@@ -724,6 +748,37 @@ async function renderRecipe(slug) {
         })
         .join('');
 
+      const totalIngredients = ingredientGroups.reduce((sum, g) => sum + (g.items?.length || 0), 0);
+
+      function buildStepTimersHtml(step, stepId) {
+        const rawList =
+          typeof step === 'object' && step
+            ? Array.isArray(step.timers)
+              ? step.timers
+              : step.timer
+                ? [step.timer]
+                : []
+            : [];
+        if (rawList.length === 0) return '';
+
+        const chips = rawList
+          .map((spec, tIdx) => {
+            if (!spec || typeof spec !== 'object') return '';
+            const secs =
+              (typeof spec.minutes === 'number' ? spec.minutes * 60 : 0) +
+              (typeof spec.seconds === 'number' ? spec.seconds : 0);
+            if (secs <= 0) return '';
+            const timerId = `${slug}:${stepId}:${tIdx}`;
+            const label = spec.label || formatDuration(Math.round(secs / 60), ui);
+            const timer = registerTimer({ id: timerId, stepId, label, totalSeconds: secs });
+            return renderTimerChipHtml(timer, ui);
+          })
+          .filter(Boolean)
+          .join('');
+
+        return chips ? `<div class="step-timers">${chips}</div>` : '';
+      }
+
       const stepsHtml = stepGroups
         .map((group, gIdx) => {
           const heading = group.title
@@ -737,11 +792,12 @@ async function renderRecipe(slug) {
               const isNext = id === nextStepId;
               const text = typeof step === 'string' ? step : step.text;
               const tip = typeof step === 'object' && step.tip ? step.tip : null;
+              const timersHtml = buildStepTimersHtml(step, id);
 
               const stateClass = checked ? 'is-checked' : isNext ? 'is-next' : 'is-upcoming';
 
               return `
-                <li class="step-item ${stateClass}">
+                <li class="step-item ${stateClass}" id="${id}">
                   <button type="button" class="step-btn" data-step-id="${id}" aria-pressed="${checked}">
                     <span class="step-num" aria-hidden="true">${checked ? ICONS.check : stepCounter}</span>
                     <span class="step-body">
@@ -750,6 +806,7 @@ async function renderRecipe(slug) {
                       ${tip ? `<div class="step-tip"><strong>${escapeHtml(ui.tipPrefix)}</strong> ${escapeHtml(tip)}</div>` : ''}
                     </span>
                   </button>
+                  ${timersHtml}
                 </li>
               `;
             })
@@ -757,6 +814,18 @@ async function renderRecipe(slug) {
           return `${heading}<ol class="step-list">${steps}</ol>`;
         })
         .join('');
+
+      const ingProgressEl = document.getElementById('ingredients-progress');
+      if (ingProgressEl) {
+        const doneIng = progress.ingredients.length;
+        ingProgressEl.textContent = ui.ingredientsReady(doneIng, totalIngredients);
+        ingProgressEl.classList.toggle('is-complete', totalIngredients > 0 && doneIng >= totalIngredients);
+      }
+
+      const completionResetBtn = document.getElementById('completion-reset-btn');
+      if (completionResetBtn) {
+        completionResetBtn.disabled = checkedCount === 0;
+      }
 
       const toolbarEl = document.getElementById('kitchen-toolbar');
       if (toolbarEl) {
@@ -838,6 +907,7 @@ async function renderRecipe(slug) {
             renderInteractiveContent();
           });
         });
+        bindTimerContainer(stepsContainer);
       }
     }
 
@@ -866,6 +936,14 @@ async function renderRecipe(slug) {
     appEl.innerHTML = `
       <nav class="recipe-nav" aria-label="Breadcrumb">
         <a href="#/" class="btn">${ICONS.back} ${escapeHtml(ui.allRecipes)}</a>
+        <div class="recipe-nav-actions">
+          <button type="button" id="copy-ingredients-btn" class="btn">
+            ${ICONS.copy} <span class="copy-label">${escapeHtml(ui.copyIngredients)}</span>
+          </button>
+          <button type="button" id="print-recipe-btn" class="btn btn-primary">
+            ${ICONS.print} <span>${escapeHtml(ui.printRecipe)}</span>
+          </button>
+        </div>
       </nav>
 
       <header class="recipe-hero ${recipe.image ? 'has-image' : ''}">
@@ -918,7 +996,10 @@ async function renderRecipe(slug) {
 
       <div class="recipe-columns">
         <section class="panel ingredients-panel" aria-label="${escapeHtml(ui.ingredients)}">
-          <h2 class="panel-heading">${escapeHtml(ui.ingredients)}</h2>
+          <div class="panel-header">
+            <h2 class="panel-heading">${escapeHtml(ui.ingredients)}</h2>
+            <span id="ingredients-progress" class="ing-progress-pill"></span>
+          </div>
           <div id="ingredients-content"></div>
         </section>
         <section class="panel steps-panel" aria-label="${escapeHtml(ui.instructions)}">
@@ -928,11 +1009,69 @@ async function renderRecipe(slug) {
       </div>
 
       ${notesHtml}
+
+      <section class="completion-card" aria-label="${escapeHtml(ui.completionTitle)}">
+        <div class="completion-icon" aria-hidden="true">${ICONS.star}</div>
+        <h2 class="completion-title">${escapeHtml(ui.completionTitle)}</h2>
+        <p class="completion-subtitle">${escapeHtml(ui.completionBody)}</p>
+        <div class="completion-actions">
+          <button type="button" id="completion-reset-btn" class="btn">
+            ${ICONS.reset} <span>${escapeHtml(ui.resetChecks)}</span>
+          </button>
+          ${
+            wakeLockSupported
+              ? `<button type="button" id="completion-wake-btn" class="btn btn-wake ${state.wakeLock ? 'is-active' : ''}" aria-pressed="${Boolean(state.wakeLock)}">
+                  ${ICONS.sun} <span class="wake-label">${escapeHtml(state.wakeLock ? ui.screenAwake : ui.keepAwake)}</span>
+                </button>`
+              : ''
+          }
+        </div>
+      </section>
+
       ${sourceHtml}
     `;
 
+    const copyBtn = document.getElementById('copy-ingredients-btn');
+    copyBtn?.addEventListener('click', async () => {
+      const scale = progress.servings / baseServings;
+      const text = buildIngredientsPlainText(recipe, ingredientGroups, scale, progress.servings, servingsUnit);
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      copyBtn.classList.add('is-copied');
+      const labelEl = copyBtn.querySelector('.copy-label');
+      if (labelEl) labelEl.textContent = ui.copiedIngredients;
+      window.setTimeout(() => {
+        copyBtn.classList.remove('is-copied');
+        if (labelEl) labelEl.textContent = ui.copyIngredients;
+      }, 2000);
+    });
+
+    document.getElementById('print-recipe-btn')?.addEventListener('click', () => {
+      window.print();
+    });
+
+    document.getElementById('completion-reset-btn')?.addEventListener('click', () => {
+      progress.ingredients = [];
+      progress.steps = [];
+      saveProgress(slug, progress);
+      renderInteractiveContent();
+    });
+
+    document.getElementById('completion-wake-btn')?.addEventListener('click', toggleWakeLock);
+
     bindNutritionPanel();
     renderInteractiveContent();
+    renderTimersTray();
     window.scrollTo({ top: 0, behavior: 'instant' });
   } catch (err) {
     appEl.innerHTML = `
@@ -944,6 +1083,229 @@ async function renderRecipe(slug) {
     `;
   }
 }
+
+/* ==========================================================================
+   Timers UI & Ingredients Copy Helper
+   ========================================================================== */
+
+function buildIngredientsPlainText(recipe, ingredientGroups, scale, servings, servingsUnit) {
+  const lines = [`${recipe.title} (${servings} ${servingsUnit})`];
+  for (const group of ingredientGroups) {
+    lines.push('');
+    if (group.title) lines.push(`${group.title}:`);
+    for (const item of group.items || []) {
+      const amtStr = formatAmount(item.amount, scale);
+      const unitStr = item.unit ? ` ${item.unit}` : '';
+      const qty = amtStr ? `${amtStr}${unitStr} ` : '';
+      const note = item.note ? ` (${item.note})` : '';
+      lines.push(`- ${qty}${item.name}${note}`);
+    }
+  }
+  return lines.join('\n');
+}
+
+function renderTimerChipHtml(timer, ui) {
+  const clock = timer.status === 'done' ? ui.timerDone : formatTimerClock(timer.remainingMs);
+  if (timer.status === 'idle') {
+    return `
+      <button type="button" class="timer-chip is-idle" data-timer-id="${escapeHtml(timer.id)}" data-timer-action="start">
+        ${ICONS.timer}
+        <span class="timer-chip-label">${escapeHtml(timer.label)}</span>
+        <span class="timer-chip-time" data-timer-clock="${escapeHtml(timer.id)}">${escapeHtml(clock)}</span>
+      </button>
+    `;
+  }
+
+  const stateClass =
+    timer.status === 'running' ? 'is-running' : timer.status === 'paused' ? 'is-paused' : 'is-done';
+  const icon = timer.status === 'done' ? ICONS.bell : ICONS.timer;
+  const isEditable = timer.status === 'running' || timer.status === 'paused';
+
+  return `
+    <div class="timer-chip ${stateClass}" data-timer-id="${escapeHtml(timer.id)}">
+      ${icon}
+      <span class="timer-chip-label">${escapeHtml(timer.label)}</span>
+      ${
+        isEditable
+          ? `<button type="button" class="timer-chip-time is-editable" data-timer-id="${escapeHtml(timer.id)}" data-timer-action="edit" data-timer-clock="${escapeHtml(timer.id)}" title="${escapeHtml(ui.timerEditHint)}">${escapeHtml(clock)}</button>`
+          : `<span class="timer-chip-time" data-timer-clock="${escapeHtml(timer.id)}">${escapeHtml(clock)}</span>`
+      }
+      <span class="timer-chip-controls">
+        ${
+          timer.status === 'running'
+            ? `<button type="button" class="timer-ctrl-btn" data-timer-id="${escapeHtml(timer.id)}" data-timer-action="pause" aria-label="${escapeHtml(ui.timerPause)}" title="${escapeHtml(ui.timerPause)}">${ICONS.pause}</button>`
+            : timer.status === 'paused'
+              ? `<button type="button" class="timer-ctrl-btn" data-timer-id="${escapeHtml(timer.id)}" data-timer-action="start" aria-label="${escapeHtml(ui.timerResume)}" title="${escapeHtml(ui.timerResume)}">${ICONS.play}</button>`
+              : ''
+        }
+        ${
+          isEditable
+            ? `<button type="button" class="timer-ctrl-btn" data-timer-id="${escapeHtml(timer.id)}" data-timer-action="sub60" title="${escapeHtml(ui.timerSubMin)}">${escapeHtml(ui.timerSubMin)}</button>`
+            : ''
+        }
+        <button type="button" class="timer-ctrl-btn" data-timer-id="${escapeHtml(timer.id)}" data-timer-action="add60" title="${escapeHtml(ui.timerAddMin)}">${escapeHtml(ui.timerAddMin)}</button>
+        <button type="button" class="timer-ctrl-btn" data-timer-id="${escapeHtml(timer.id)}" data-timer-action="reset" aria-label="${escapeHtml(timer.status === 'done' ? ui.timerDismiss : ui.timerReset)}" title="${escapeHtml(timer.status === 'done' ? ui.timerDismiss : ui.timerReset)}">${timer.status === 'done' ? ICONS.close : ICONS.reset}</button>
+      </span>
+    </div>
+  `;
+}
+
+function openInlineTimerEdit(triggerEl, id) {
+  const timer = getTimer(id);
+  if (!timer || !triggerEl || triggerEl.dataset.editing === '1') return;
+  const currentMins = Math.max(1, Math.round(timer.remainingMs / 60000));
+  const input = document.createElement('input');
+  input.type = 'number';
+  input.min = '1';
+  input.max = '999';
+  input.step = '1';
+  input.value = String(currentMins);
+  input.className = 'timer-edit-input';
+  input.setAttribute('aria-label', `${timer.label} (min)`);
+  triggerEl.replaceWith(input);
+  input.focus();
+  input.select();
+
+  let done = false;
+  const commit = (apply) => {
+    if (done) return;
+    done = true;
+    if (apply) {
+      const val = Number(input.value);
+      if (Number.isFinite(val) && val > 0) {
+        setTimerSeconds(id, val * 60);
+        return;
+      }
+    }
+    refreshTimersUI('state');
+  };
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      commit(true);
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      commit(false);
+    }
+  });
+  input.addEventListener('blur', () => commit(true));
+  input.addEventListener('click', (e) => e.stopPropagation());
+}
+
+function handleTimerAction(action, id, triggerEl) {
+  if (!id) return;
+  if (action === 'start') startTimer(id);
+  else if (action === 'pause') pauseTimer(id);
+  else if (action === 'reset') resetTimer(id);
+  else if (action === 'add60') addTimerSeconds(id, 60);
+  else if (action === 'sub60') addTimerSeconds(id, -60);
+  else if (action === 'edit') openInlineTimerEdit(triggerEl, id);
+}
+
+function bindTimerContainer(container) {
+  if (!container || container.dataset.timerBound === '1') return;
+  container.dataset.timerBound = '1';
+  container.addEventListener('click', (e) => {
+    const actionBtn = e.target.closest('[data-timer-action]');
+    if (actionBtn) {
+      e.stopPropagation();
+      handleTimerAction(actionBtn.dataset.timerAction, actionBtn.dataset.timerId, actionBtn);
+      return;
+    }
+    const jumpBtn = e.target.closest('[data-jump-step]');
+    if (jumpBtn) {
+      const targetEl = document.getElementById(jumpBtn.dataset.jumpStep);
+      targetEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+}
+
+function renderTimersTray() {
+  if (!timersTrayEl) return;
+  const active = getActiveTimers();
+  if (active.length === 0) {
+    timersTrayEl.hidden = true;
+    timersTrayEl.innerHTML = '';
+    return;
+  }
+
+  const ui = t(state.lang);
+  timersTrayEl.hidden = false;
+  timersTrayEl.innerHTML = `
+    <div class="timers-tray-header">
+      <span class="timers-tray-title">${ICONS.timer} ${escapeHtml(ui.activeTimers(active.length))}</span>
+    </div>
+    <div class="timers-tray-list">
+      ${active
+        .map((timer) => {
+          const isDone = timer.status === 'done';
+          const isEditable = timer.status === 'running' || timer.status === 'paused';
+          const clock = isDone ? ui.timerDone : formatTimerClock(timer.remainingMs);
+          return `
+            <div class="tray-timer-row ${isDone ? 'is-done' : ''}">
+              <div class="tray-timer-info">
+                <button type="button" class="tray-timer-label-btn" data-jump-step="${escapeHtml(timer.stepId)}">
+                  <span class="tray-timer-label">${escapeHtml(timer.label)}</span>
+                </button>
+                ${
+                  isEditable
+                    ? `<button type="button" class="tray-timer-time is-editable" data-timer-id="${escapeHtml(timer.id)}" data-timer-action="edit" data-timer-clock="${escapeHtml(timer.id)}" title="${escapeHtml(ui.timerEditHint)}">${escapeHtml(clock)}</button>`
+                    : `<span class="tray-timer-time" data-timer-clock="${escapeHtml(timer.id)}">${escapeHtml(clock)}</span>`
+                }
+              </div>
+              <div class="tray-timer-actions">
+                ${
+                  timer.status === 'running'
+                    ? `<button type="button" class="tray-btn" data-timer-id="${escapeHtml(timer.id)}" data-timer-action="pause" aria-label="${escapeHtml(ui.timerPause)}" title="${escapeHtml(ui.timerPause)}">${ICONS.pause}</button>`
+                    : timer.status === 'paused'
+                      ? `<button type="button" class="tray-btn is-primary" data-timer-id="${escapeHtml(timer.id)}" data-timer-action="start" aria-label="${escapeHtml(ui.timerResume)}" title="${escapeHtml(ui.timerResume)}">${ICONS.play}</button>`
+                      : ''
+                }
+                ${
+                  isEditable
+                    ? `<button type="button" class="tray-btn" data-timer-id="${escapeHtml(timer.id)}" data-timer-action="sub60" title="${escapeHtml(ui.timerSubMin)}">${escapeHtml(ui.timerSubMin)}</button>`
+                    : ''
+                }
+                <button type="button" class="tray-btn" data-timer-id="${escapeHtml(timer.id)}" data-timer-action="add60">${escapeHtml(ui.timerAddMin)}</button>
+                <button type="button" class="tray-btn ${isDone ? 'is-primary' : ''}" data-timer-id="${escapeHtml(timer.id)}" data-timer-action="reset" aria-label="${escapeHtml(isDone ? ui.timerDismiss : ui.timerReset)}" title="${escapeHtml(isDone ? ui.timerDismiss : ui.timerReset)}">${isDone ? ICONS.close : ICONS.reset}</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('')}
+    </div>
+  `;
+  bindTimerContainer(timersTrayEl);
+}
+
+function refreshTimersUI(reason) {
+  const ui = t(state.lang);
+  if (reason === 'tick') {
+    document.querySelectorAll('[data-timer-clock]').forEach((el) => {
+      const timer = getTimer(el.dataset.timerClock);
+      if (!timer) return;
+      el.textContent = timer.status === 'done' ? ui.timerDone : formatTimerClock(timer.remainingMs);
+    });
+    return;
+  }
+
+  // Re-render inline chips whose state changed
+  document.querySelectorAll('.step-timers [data-timer-id]').forEach((el) => {
+    if (!el.classList.contains('timer-chip')) return;
+    const timer = getTimer(el.dataset.timerId);
+    if (!timer) return;
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = renderTimerChipHtml(timer, ui).trim();
+    if (wrapper.firstElementChild) {
+      el.replaceWith(wrapper.firstElementChild);
+    }
+  });
+
+  renderTimersTray();
+}
+
+subscribeTimers(refreshTimersUI);
 
 /* ==========================================================================
    Router & Init

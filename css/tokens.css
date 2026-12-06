@@ -3,28 +3,33 @@
    ========================================================================== */
 
 :root {
-  /* Palette */
-  --color-bg: #faf7f2;
-  --color-surface: #ffffff;
+  /* Palette (Stitch: Bucatar.escu warm espresso & amber) */
+  --color-bg: #faf6f0;
+  --color-surface: #fffdf9;
   --color-surface-subtle: #f3ede4;
-  --color-border: #e8dfd3;
-  --color-border-strong: #d5c8b7;
+  --color-border: #e6ddd3;
+  --color-border-strong: #d4c6b6;
 
-  --color-text: #1f1b16;
-  --color-text-muted: #695f55;
-  --color-text-faint: #968b7f;
+  --color-text: #2e1504;
+  --color-text-muted: #603f2a;
+  --color-text-faint: #8c7b70;
 
-  --color-accent: #c4532a;
-  --color-accent-hover: #a6411d;
-  --color-accent-soft: #fbece6;
+  --color-accent: #4a2c18;
+  --color-accent-hover: #361f10;
+  --color-accent-soft: #f3e8de;
   --color-accent-text: #ffffff;
 
-  --color-success: #2f7a4d;
-  --color-success-soft: #e6f4ec;
+  --color-amber: #d99b26;
+  --color-amber-soft: #fff5db;
+  --color-amber-border: #edd7a6;
+  --color-amber-text: #604100;
 
-  --color-tip-bg: #fdf6e7;
+  --color-success: #2e6b3e;
+  --color-success-soft: #e6f3e9;
+
+  --color-tip-bg: #fff5db;
   --color-tip-border: #edd7a6;
-  --color-tip-text: #6e5012;
+  --color-tip-text: #604100;
 
   /* Typography */
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
