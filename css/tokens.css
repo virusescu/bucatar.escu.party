@@ -57,34 +57,34 @@
    ========================================================================== */
 
 :root[data-theme='christmas'] {
-  --color-bg: #f4f8f6;
-  --color-surface: #ffffff;
-  --color-surface-subtle: #e9f2ec;
-  --color-border: #d5e4db;
-  --color-border-strong: #b6cfc0;
+  --color-bg: #0c3522;
+  --color-surface: #13462e;
+  --color-surface-subtle: #0e3824;
+  --color-border: rgba(214, 240, 224, 0.22);
+  --color-border-strong: rgba(214, 240, 224, 0.36);
 
-  --color-text: #162b1f;
-  --color-text-muted: #3d5a49;
-  --color-text-faint: #6c8577;
+  --color-text: #f7fbf8;
+  --color-text-muted: #c2dccb;
+  --color-text-faint: #8eb39d;
 
-  --color-accent: #b5202a;
-  --color-accent-hover: #921720;
-  --color-accent-soft: #fdebed;
+  --color-accent: #cc1d2a;
+  --color-accent-hover: #a81420;
+  --color-accent-soft: rgba(204, 29, 42, 0.24);
   --color-accent-text: #ffffff;
 
-  --color-amber: #d49b27;
-  --color-amber-soft: #fff6da;
-  --color-amber-border: #ebd189;
-  --color-amber-text: #6a4900;
+  --color-amber: #f4c44e;
+  --color-amber-soft: rgba(244, 196, 78, 0.16);
+  --color-amber-border: rgba(244, 196, 78, 0.45);
+  --color-amber-text: #ffe9ad;
 
-  --color-success: #1b6b3a;
-  --color-success-soft: #e3f5ea;
+  --color-success: #2ea85d;
+  --color-success-soft: rgba(46, 168, 93, 0.2);
 
-  --color-tip-bg: #fff8e4;
-  --color-tip-border: #ebd189;
-  --color-tip-text: #5d3f00;
+  --color-tip-bg: rgba(244, 196, 78, 0.13);
+  --color-tip-border: rgba(244, 196, 78, 0.42);
+  --color-tip-text: #ffedc2;
 
-  --shadow-sm: 0 1px 3px rgba(22, 43, 31, 0.06);
-  --shadow-md: 0 6px 20px rgba(22, 43, 31, 0.08);
-  --shadow-lg: 0 14px 36px rgba(22, 43, 31, 0.12);
+  --shadow-sm: 0 2px 6px rgba(3, 18, 11, 0.28);
+  --shadow-md: 0 8px 24px rgba(3, 18, 11, 0.36);
+  --shadow-lg: 0 16px 40px rgba(3, 18, 11, 0.48);
 }

@@ -37,14 +37,20 @@ function loadLang() {
   return 'en';
 }
 
+function isChristmasSeason(date = new Date()) {
+  const month = date.getMonth(); // 0 = Jan, 11 = Dec
+  const day = date.getDate();
+  return month === 11 || (month === 0 && day <= 7);
+}
+
 function loadTheme() {
   try {
     const saved = localStorage.getItem('bucatar:theme');
-    if (saved === 'christmas') return 'christmas';
+    if (saved === 'christmas' || saved === 'default') return saved;
   } catch {
     // Ignore storage errors
   }
-  return 'default';
+  return isChristmasSeason() ? 'christmas' : 'default';
 }
 
 const state = {
@@ -1339,7 +1345,7 @@ subscribeTimers(refreshTimersUI);
    Christmas Theme (String Lights + Gentle Falling Snow)
    ========================================================================== */
 
-const BULB_COLORS = ['#d62828', '#2a9d4e', '#e9b949', '#3a86ff', '#e76f51', '#c1121f'];
+const BULB_COLORS = ['#ffe082', '#ff4d5a', '#4ade80', '#ffd166', '#60a5fa', '#ff5964'];
 let snowRafId = null;
 let snowFlakes = [];
 
@@ -1411,9 +1417,9 @@ function drawSnowFrame() {
 
     ctx.beginPath();
     ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
-    ctx.shadowColor = 'rgba(130, 175, 195, 0.45)';
-    ctx.shadowBlur = 4;
+    ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, f.alpha + 0.12)})`;
+    ctx.shadowColor = 'rgba(255, 255, 255, 0.75)';
+    ctx.shadowBlur = 5;
     ctx.fill();
   }
 
@@ -1458,7 +1464,7 @@ function applyTheme(theme) {
 
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   if (themeMeta) {
-    themeMeta.setAttribute('content', isChristmas ? '#B5202A' : '#4A2C18');
+    themeMeta.setAttribute('content', isChristmas ? '#0C3522' : '#4A2C18');
   }
 
   const btn = document.getElementById('christmas-theme-btn');
