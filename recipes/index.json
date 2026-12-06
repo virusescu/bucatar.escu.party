@@ -16,21 +16,6 @@
       "servingsUnit": "cozonaci mari",
       "image": "images/cozonac-de-casa.webp",
       "addedAt": "2026-12-06"
-    },
-    {
-      "slug": "sample-garlic-butter-pasta",
-      "title": "Garlic Butter Parmesan Pasta",
-      "subtitle": "20-minute weeknight comfort pasta with toasted garlic, lemon zest, and fresh parsley.",
-      "category": "Mains",
-      "author": null,
-      "rating": null,
-      "tags": ["pasta", "quick", "vegetarian", "sample"],
-      "prepMinutes": 5,
-      "cookMinutes": 15,
-      "servings": 2,
-      "servingsUnit": "servings",
-      "image": null,
-      "addedAt": "2026-12-06"
     }
   ]
 }
