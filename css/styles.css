@@ -1040,6 +1040,17 @@ a {
   .ingredients-panel {
     position: sticky;
     top: calc(var(--header-height) + 20px);
+    max-height: calc(100dvh - var(--header-height) - 40px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ingredients-panel #ingredients-content {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
   }
 }
 
@@ -1840,6 +1851,11 @@ a {
 
   .ingredients-panel {
     position: static !important;
+    max-height: none !important;
+  }
+
+  .ingredients-panel #ingredients-content {
+    overflow: visible !important;
   }
 
   .step-item,
