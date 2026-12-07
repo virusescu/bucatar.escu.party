@@ -3,4 +3,5 @@
 .agents
 .assetsignore
 wrangler.jsonc
+worker.js
 README.md

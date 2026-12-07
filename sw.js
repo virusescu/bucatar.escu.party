@@ -1,16 +1,16 @@
-const CACHE_NAME = 'bucatar-v13';
+const CACHE_NAME = 'bucatar-v14';
 
 const APP_SHELL = [
-  './',
-  './index.html',
-  './css/tokens.css',
-  './css/styles.css',
-  './js/app.js',
-  './js/format.js',
-  './js/i18n.js',
-  './js/timers.js',
-  './icons/icon.svg',
-  './manifest.webmanifest',
+  '/',
+  '/index.html',
+  '/css/tokens.css',
+  '/css/styles.css',
+  '/js/app.js',
+  '/js/format.js',
+  '/js/i18n.js',
+  '/js/timers.js',
+  '/icons/icon.svg',
+  '/manifest.webmanifest',
 ];
 
 self.addEventListener('install', (event) => {
@@ -48,7 +48,13 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => cached);
+        .catch(async () => {
+          if (cached) return cached;
+          if (request.mode === 'navigate') {
+            return (await cache.match('/index.html')) || (await cache.match('/'));
+          }
+          return undefined;
+        });
 
       return cached || networkPromise;
     })

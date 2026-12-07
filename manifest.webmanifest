@@ -2,13 +2,13 @@
   "name": "bucatar.escu.party",
   "short_name": "bucatar.escu.party",
   "description": "Personal kitchen recipe book",
-  "start_url": "./",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#FAF6F0",
   "theme_color": "#4A2C18",
   "icons": [
     {
-      "src": "icons/icon.svg",
+      "src": "/icons/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

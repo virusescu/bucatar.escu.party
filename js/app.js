@@ -307,7 +307,7 @@ document.addEventListener('visibilitychange', () => {
 
 async function fetchIndex() {
   if (state.index) return state.index;
-  const res = await fetch('recipes/index.json');
+  const res = await fetch('/recipes/index.json');
   if (!res.ok) throw new Error(`Failed to load recipe index (${res.status})`);
   state.index = await res.json();
   return state.index;
@@ -315,7 +315,7 @@ async function fetchIndex() {
 
 async function fetchRecipe(slug) {
   if (state.recipeCache.has(slug)) return state.recipeCache.get(slug);
-  const res = await fetch(`recipes/${encodeURIComponent(slug)}.json`);
+  const res = await fetch(`/recipes/${encodeURIComponent(slug)}.json`);
   if (!res.ok) throw new Error(`Recipe "${slug}" not found`);
   const data = await res.json();
   state.recipeCache.set(slug, data);
@@ -370,7 +370,7 @@ function renderRecipeCard(r) {
   const ui = t(state.lang);
   const totalMinutes = (r.prepMinutes || 0) + (r.cookMinutes || 0);
   const mediaHtml = r.image
-    ? `<img src="${escapeHtml(r.image)}" alt="${escapeHtml(r.title)}" loading="lazy" />`
+    ? `<img src="/${escapeHtml(String(r.image).replace(/^\/+/, ''))}" alt="${escapeHtml(r.title)}" loading="lazy" />`
     : `<div class="card-placeholder" aria-hidden="true">${ICONS.pot}</div>`;
 
   const ratingVal =
@@ -388,7 +388,7 @@ function renderRecipeCard(r) {
   const servingsLabel = r.servingsUnit || ui.servingsDefault;
 
   return `
-    <a class="recipe-card" href="#/recipe/${encodeURIComponent(r.slug)}">
+    <a class="recipe-card" href="/recipe/${encodeURIComponent(r.slug)}">
       <div class="card-media">
         ${mediaHtml}
       </div>
@@ -983,7 +983,7 @@ async function renderRecipe(slug) {
 
     appEl.innerHTML = `
       <nav class="recipe-nav" aria-label="Breadcrumb">
-        <a href="#/" class="btn">${ICONS.back} ${escapeHtml(ui.allRecipes)}</a>
+        <a href="/" class="btn">${ICONS.back} ${escapeHtml(ui.allRecipes)}</a>
         <div class="recipe-nav-actions">
           <button type="button" id="copy-ingredients-btn" class="btn">
             ${ICONS.copy} <span class="copy-label">${escapeHtml(ui.copyIngredients)}</span>
@@ -1033,7 +1033,7 @@ async function renderRecipe(slug) {
         </div>
         ${
           recipe.image
-            ? `<div class="recipe-hero-image"><img src="${escapeHtml(recipe.image)}" alt="${escapeHtml(recipe.title)}" /></div>`
+            ? `<div class="recipe-hero-image"><img src="/${escapeHtml(String(recipe.image).replace(/^\/+/, ''))}" alt="${escapeHtml(recipe.title)}" /></div>`
             : ''
         }
       </header>
@@ -1137,7 +1137,7 @@ async function renderRecipe(slug) {
       <div class="empty-state">
         <h2>${escapeHtml(ui.notFoundTitle)}</h2>
         <p>${escapeHtml(err.message)}</p>
-        <p><a href="#/" class="btn btn-primary" style="margin-top: 12px;">${escapeHtml(ui.backToAll)}</a></p>
+        <p><a href="/" class="btn btn-primary" style="margin-top: 12px;">${escapeHtml(ui.backToAll)}</a></p>
       </div>
     `;
   }
@@ -1572,9 +1572,29 @@ document.addEventListener('visibilitychange', () => {
    Router & Init
    ========================================================================== */
 
+function navigate(path) {
+  if (window.location.pathname + window.location.search !== path) {
+    history.pushState(null, '', path);
+  }
+  route();
+}
+
 function route() {
-  const hash = window.location.hash || '#/';
-  const match = hash.match(/^#\/recipe\/([^/?#]+)/);
+  const hash = window.location.hash;
+  if (hash) {
+    const hashMatch = hash.match(/^#\/recipe\/([^/?#]+)/);
+    if (hashMatch) {
+      history.replaceState(
+        null,
+        '',
+        `/recipe/${encodeURIComponent(decodeURIComponent(hashMatch[1]))}`
+      );
+    } else if (hash === '#/' || hash === '#') {
+      history.replaceState(null, '', '/');
+    }
+  }
+
+  const match = window.location.pathname.match(/^\/recipe\/([^/?#]+)\/?$/);
   if (match) {
     renderRecipe(decodeURIComponent(match[1]));
   } else {
@@ -1582,14 +1602,31 @@ function route() {
   }
 }
 
+document.addEventListener('click', (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+    return;
+  }
+  const link = e.target.closest('a[href]');
+  if (!link || link.hasAttribute('download')) return;
+  const target = link.getAttribute('target');
+  if (target && target !== '_self') return;
+  if (link.origin !== window.location.origin) return;
+
+  if (link.pathname === '/' || /^\/recipe\/[^/?#]+\/?$/.test(link.pathname)) {
+    e.preventDefault();
+    navigate(link.pathname);
+  }
+});
+
 applyTheme(state.theme);
 updateChrome();
+window.addEventListener('popstate', route);
 window.addEventListener('hashchange', route);
 route();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
       // Service worker registration is optional
     });
   });
