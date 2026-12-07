@@ -3,6 +3,21 @@
   "updatedAt": "2026-12-07",
   "recipes": [
     {
+      "slug": "clatite-americane-pufoase",
+      "title": "Clătite Americane Pufoase",
+      "subtitle": "Pancakes aerate și moi, cu albușuri bătute spumă și suprafață aurie uniformă, ideale pentru micul dejun.",
+      "category": "Breakfast",
+      "author": "Adina",
+      "rating": 5,
+      "tags": ["clatite", "pancakes", "mic dejun", "pufoase", "dulce"],
+      "prepMinutes": 30,
+      "cookMinutes": 30,
+      "servings": 12,
+      "servingsUnit": "clătite",
+      "image": "images/clatite-americane-pufoase.webp",
+      "addedAt": "2026-12-07"
+    },
+    {
       "slug": "midii-in-sos-de-vin-si-usturoi",
       "title": "Midii în Sos de Vin și Usturoi",
       "subtitle": "Midii fragede gătite la abur în vin alb sec, unt aromat, usturoi, pătrunjel proaspăt și suc de lămâie, perfecte cu pâine caldă.",

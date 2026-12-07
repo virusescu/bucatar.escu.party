@@ -1,0 +1,103 @@
+{
+  "slug": "clatite-americane-pufoase",
+  "title": "Clătite Americane Pufoase",
+  "subtitle": "Pancakes aerate și moi, cu albușuri bătute spumă și suprafață aurie uniformă, ideale pentru micul dejun.",
+  "category": "Breakfast",
+  "author": "Adina",
+  "rating": 5,
+  "tags": ["clatite", "pancakes", "mic dejun", "pufoase", "dulce"],
+  "prepMinutes": 30,
+  "cookMinutes": 30,
+  "servings": 12,
+  "servingsUnit": "clătite",
+  "image": "images/clatite-americane-pufoase.webp",
+  "addedAt": "2026-12-07",
+  "source": "Laura Adamache",
+  "nutritionPer100g": {
+    "calories": 275,
+    "protein": 7.6,
+    "carbs": 38.2,
+    "fat": 10.0,
+    "defaultPortionGrams": 100,
+    "servingGrams": 90,
+    "servingLabel": "1 clătită",
+    "note": "Valori calculate per 100g produs gătit (cca. 1.090g total după ~15% pierdere de umiditate la prăjire, fără toppinguri; 1 clătită din 12 ≈ 90g = ~248 kcal)."
+  },
+  "ingredientGroups": [
+    {
+      "title": "",
+      "items": [
+        { "amount": 400, "unit": "g", "name": "făină" },
+        { "amount": 500, "unit": "ml", "name": "lapte" },
+        { "amount": 4, "unit": "buc", "name": "ouă medii", "note": "separate în albușuri și gălbenușuri" },
+        { "amount": 12, "unit": "g", "name": "praf de copt" },
+        { "amount": 0.5, "unit": "linguriță", "name": "bicarbonat de sodiu", "note": "rasă" },
+        { "amount": null, "unit": "", "name": "Sare", "note": "un vârf de cuțit" },
+        { "amount": 75, "unit": "g", "name": "zahăr tos fin" },
+        { "amount": 1, "unit": "plic", "name": "zahăr vanilat", "note": "sau semințele unei păstăi de vanilie" },
+        { "amount": 75, "unit": "ml", "name": "ulei", "note": "aprox. 6 linguri" },
+        { "amount": null, "unit": "", "name": "Unt", "note": "un cubuleț mic, doar pentru uns tigaia la început" }
+      ]
+    }
+  ],
+  "stepGroups": [
+    {
+      "title": "1. Ingredientele uscate și ouăle",
+      "steps": [
+        {
+          "text": "Amestecă făina cu praful de copt, bicarbonatul, zahărul și zahărul vanilat, apoi cerne totul printr-o sită ca să se aereze făina și să nu rămână cocoloașe."
+        },
+        {
+          "text": "Separă albușurile de gălbenușuri, având grijă să nu rămână urme de gălbenuș în albușuri."
+        },
+        {
+          "text": "Bate albușurile cu mixerul până obții o spumă fermă și aerată."
+        },
+        {
+          "text": "Mixează separat gălbenușurile timp de aproximativ 3 minute împreună cu un vârf de cuțit de sare, până devin omogene și ușor mai deschise la culoare.",
+          "timers": [
+            { "label": "Mixare gălbenușuri", "minutes": 3 }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "2. Prepararea aluatului",
+      "steps": [
+        {
+          "text": "Amestecă laptele cu uleiul și toarnă-le peste gălbenușurile mixate, omogenizând scurt."
+        },
+        {
+          "text": "Toarnă amestecul lichid peste ingredientele uscate cernute și amestecă bine cu telul până obții un aluat dens și omogen."
+        },
+        {
+          "text": "Încorporează albușurile bătute spumă la final, cu mișcări lente de jos în sus, ca la pandișpan.",
+          "tip": "Nu amesteca excesiv după adăugarea albușurilor, ca să păstrezi aerul din compoziție."
+        }
+      ]
+    },
+    {
+      "title": "3. Prăjirea și servirea",
+      "steps": [
+        {
+          "text": "Încinge o tigaie antiaderentă. Unge-o o singură dată, la început, cu un cubuleț mic de unt, apoi șterge complet excesul cu un șervețel.",
+          "tip": "Dacă rămâne unt în tigaie, clătitele ies cu pete maronii; fără exces de unt obții o suprafață aurie uniformă. Nu mai unge tigaia între clătite."
+        },
+        {
+          "text": "Toarnă cu polonicul aluat în centrul tigăii încinse, fără să îl atingi și fără să îl întinzi cu lingura (se va întinde singur la aprox. 6-7 cm diametru)."
+        },
+        {
+          "text": "Coace la foc potrivit până apar primele bășicuțe la suprafață și aluatul își pierde luciul, apoi întoarce clătita și rumenește-o pe cealaltă parte. Continuă la fel cu restul aluatului."
+        },
+        {
+          "text": "Servește clătitele calde imediat, cu sirop de arțar, sos de ciocolată, miere, zahăr pudră, fructe proaspete, marmeladă sau sos de vanilie."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Din această cantitate ies aproximativ 12-14 clătite de 6-7 cm diametru.",
+    "Aluatul trebuie să fie mai dens decât cel pentru clătite românești, dar aerat.",
+    "Poza actuală este temporară (urmează să fie înlocuită cu una proprie)."
+  ]
+}
