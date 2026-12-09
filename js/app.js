@@ -19,6 +19,7 @@ import {
 const appEl = document.getElementById('app');
 const headerActionsEl = document.getElementById('header-actions');
 const footerCopyEl = document.getElementById('footer-copy');
+const APP_BUILD = 'v16 · 2026-12-09 20:13';
 const timersTrayEl = document.getElementById('timers-tray');
 const christmasLightsEl = document.getElementById('christmas-lights');
 const snowCanvasEl = document.getElementById('snow-canvas');
@@ -133,7 +134,7 @@ function updateChrome() {
   const ui = t(state.lang);
   document.documentElement.lang = state.lang;
   if (footerCopyEl) {
-    footerCopyEl.textContent = ui.footerCopy;
+    footerCopyEl.textContent = `${ui.footerCopy} · ${APP_BUILD}`;
   }
   renderTimersTray();
 }
