@@ -11,6 +11,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -22,6 +23,14 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
+}
+
+.recipe-hero > *,
+.recipe-columns > *,
+.panel,
+.step-body {
+  min-width: 0;
 }
 
 img {
@@ -2199,6 +2208,52 @@ a {
 
   .brand-sub {
     display: none;
+  }
+
+  .header-inner {
+    gap: 6px;
+  }
+
+  .brand {
+    gap: 6px;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .brand-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .brand-name {
+    font-size: clamp(0.88rem, 3.8vw, 1.05rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .header-actions {
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  #wake-lock-btn .wake-label {
+    display: none;
+  }
+
+  #wake-lock-btn,
+  .btn-christmas {
+    padding: 6px 8px;
+    font-size: 0.85rem;
+  }
+
+  .lang-toggle {
+    padding: 2px;
+  }
+
+  .lang-btn {
+    padding: 4px 7px;
+    font-size: 0.72rem;
   }
 
   .step-timers {

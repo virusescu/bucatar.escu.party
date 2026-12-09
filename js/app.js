@@ -143,7 +143,7 @@ function renderHeaderActions({ showWakeLock = false } = {}) {
   const wakeHtml =
     showWakeLock && wakeLockSupported
       ? `
-        <button id="wake-lock-btn" type="button" class="btn btn-wake ${state.wakeLock ? 'is-active' : ''}" aria-pressed="${Boolean(state.wakeLock)}">
+        <button id="wake-lock-btn" type="button" class="btn btn-wake ${state.wakeLock ? 'is-active' : ''}" aria-pressed="${Boolean(state.wakeLock)}" aria-label="${escapeHtml(state.wakeLock ? ui.screenAwake : ui.keepAwake)}" title="${escapeHtml(state.wakeLock ? ui.screenAwake : ui.keepAwake)}">
           ${ICONS.sun}
           <span class="wake-label">${escapeHtml(state.wakeLock ? ui.screenAwake : ui.keepAwake)}</span>
         </button>
@@ -288,9 +288,14 @@ function updateWakeLockButton() {
     if (!btn) return;
     btn.classList.toggle('is-active', active);
     btn.setAttribute('aria-pressed', String(active));
+    const text = active ? ui.screenAwake : ui.keepAwake;
+    if (id === 'wake-lock-btn') {
+      btn.setAttribute('aria-label', text);
+      btn.setAttribute('title', text);
+    }
     const label = btn.querySelector('.wake-label');
     if (label) {
-      label.textContent = active ? ui.screenAwake : ui.keepAwake;
+      label.textContent = text;
     }
   });
 }
